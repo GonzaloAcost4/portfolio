@@ -397,7 +397,7 @@ export function App() {
               <div className="ledger__code">2020 — Act.</div>
               <div>
                 <div className="ledger__name">Ingeniería en Sistemas de Información</div>
-                <div className="ledger__issuer">UTN FRRe · 5.º año · 36 materias aprobadas</div>
+                <div className="ledger__issuer">UTN FRRe · 5.º año</div>
               </div>
             </div>
 

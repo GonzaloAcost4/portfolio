@@ -69,7 +69,7 @@ export const PROFILE = {
   role: 'Data & Cloud Engineering',
   thesis: 'Pipelines que no rompen en producción.',
   intro:
-    'Estudiante de 5.º año de Ingeniería en Sistemas (UTN FRRe, 36 materias aprobadas) y certificado en AWS Cloud & AI. Diseño arquitecturas de datos, modelos dimensionales y flujos en la nube que alguien pueda mantener en seis meses sin llorar.',
+    'Estudiante de 5.º año de Ingeniería en Sistemas (UTN FRRe) y certificado en AWS Cloud & AI. Diseño arquitecturas de datos, modelos dimensionales y flujos en la nube que alguien pueda mantener en seis meses sin llorar.',
   mantra: 'build → measure → optimize → repeat',
   location: 'Resistencia, Chaco · Presencial',
   email: 'gonzaloacosta258@gmail.com',
