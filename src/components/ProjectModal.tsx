@@ -1,0 +1,232 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowUpRight, Check, Copy, Image as ImageIcon, X } from 'lucide-react';
+import { FLAGSHIP_PROJECTS, type ModuleProjectItem } from '../data/portfolio';
+import { TechIcon } from './TechIcon';
+
+interface ProjectModalProps {
+  project: ModuleProjectItem | null;
+  onClose: () => void;
+}
+
+export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const [stageIndex, setStageIndex] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const [imgFailed, setImgFailed] = useState(false);
+
+  const flagship = project?.flagshipId
+    ? FLAGSHIP_PROJECTS.find((p) => p.id === project.flagshipId) ?? null
+    : null;
+  const activeStage = flagship ? flagship.pipeline[stageIndex] ?? flagship.pipeline[0] : null;
+
+  useEffect(() => {
+    setStageIndex(0);
+    setCopied(false);
+    setImgFailed(false);
+  }, [project?.id]);
+
+  useEffect(() => {
+    setCopied(false);
+  }, [stageIndex]);
+
+  useEffect(() => {
+    if (!project) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [project, onClose]);
+
+  const handleCopy = async () => {
+    if (!activeStage) return;
+    try {
+      await navigator.clipboard.writeText(activeStage.snippet);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* ignore */
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          className="modal-overlay"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          onClick={onClose}
+        >
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={project.title}
+            className="modal"
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.97, y: 8 }}
+            transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal__head">
+              <div>
+                <div className="modal__kicker">
+                  {project.context} · {project.status}
+                </div>
+                <h2 className="modal__title">{project.title}</h2>
+              </div>
+              <button
+                type="button"
+                className="modal__close"
+                onClick={onClose}
+                aria-label="Cerrar detalle del proyecto"
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="modal__body">
+              <div className="modal__media">
+                {!imgFailed ? (
+                  <img
+                    src={project.image}
+                    alt={`Vista de ${project.title}`}
+                    onError={() => setImgFailed(true)}
+                  />
+                ) : (
+                  <div className="entry__thumb-placeholder">
+                    <ImageIcon size={26} color="var(--gold)" strokeWidth={1.5} aria-hidden="true" />
+                    <span className="entry__thumb-hint">public/projects/{project.imageHint}</span>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <h3 className="modal__block-title">Descripción detallada</h3>
+                <p className="modal__prose">{project.detailedDescription}</p>
+              </div>
+
+              <div>
+                <h3 className="modal__block-title">El desafío</h3>
+                <p className="modal__prose">{project.challenge}</p>
+              </div>
+
+              <div>
+                <h3 className="modal__block-title">Qué construí</h3>
+                <ul className="modal__bullets">
+                  {project.contributions.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              {flagship && activeStage && (
+                <div>
+                  <h3 className="modal__block-title">Arquitectura y código</h3>
+                  <div className="modal__stages" role="listbox" aria-label="Etapas del flujo">
+                    {flagship.pipeline.map((node, index) => (
+                      <button
+                        key={node.id}
+                        type="button"
+                        role="option"
+                        aria-selected={index === stageIndex}
+                        className={`stage-tab ${index === stageIndex ? 'stage-tab--active' : ''}`}
+                        onClick={() => setStageIndex(index)}
+                      >
+                        <span className="stage-tab__step">{node.stage}</span>
+                        <span className="stage-tab__label">{node.label}</span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <p className="modal__prose" style={{ marginTop: '0.75rem' }}>
+                    {activeStage.detail}
+                  </p>
+
+                  <div className="modal__code" style={{ marginTop: '0.75rem' }}>
+                    <div className="modal__code-bar">
+                      <span>{activeStage.snippetTitle}</span>
+                      <button type="button" className="modal__code-copy" onClick={handleCopy}>
+                        {copied ? <Check size={11} /> : <Copy size={11} />}
+                        {copied ? 'Copiado' : 'Copiar'}
+                      </button>
+                    </div>
+                    <pre className="modal__pre">
+                      <code>{activeStage.snippet}</code>
+                    </pre>
+                  </div>
+                </div>
+              )}
+
+              <div className="modal__role">
+                <h3 className="modal__block-title">Mi rol</h3>
+                <p className="modal__prose" style={{ color: 'var(--navy)' }}>
+                  {project.myRole}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="modal__block-title">Stack completo ({project.stack.length})</h3>
+                <ul className="stack-chips">
+                  {project.stack.map((tech) => (
+                    <li key={tech} className="stack-chip">
+                      <TechIcon name={tech} size={13} />
+                      <span>{tech}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {(project.liveUrl || project.repoUrl || project.presentationUrl) && (
+              <div className="modal__foot">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pill-btn pill-btn--navy"
+                  >
+                    Demo en vivo
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                )}
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pill-btn"
+                  >
+                    Ver código
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                )}
+                {project.presentationUrl && (
+                  <a
+                    href={project.presentationUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pill-btn"
+                  >
+                    Presentación
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            )}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

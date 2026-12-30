@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">ADE 2026 — Universidad DWH &amp; ETL</title>
+  <desc id="desc">Diagrama de arquitectura del pipeline ETL universitario en tres capas: 11 fuentes CSV, Staging en MySQL 8.0, Carga Inicial e Incremental con Python y Data Warehouse en esquema estrella con SCD Tipo 1 y 2.</desc>
+
+  <defs>
+    <pattern id="dotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#f7f5f0" fill-opacity="0.06" />
+    </pattern>
+
+    <radialGradient id="navyGlow" cx="76%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#c9a258" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0d1b2a" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="leftGlow" cx="14%" cy="18%" r="40%">
+      <stop offset="0%" stop-color="#27476e" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#0d1b2a" stop-opacity="0" />
+    </radialGradient>
+
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#c9a258" />
+    </marker>
+
+    <marker id="arrowSoft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#8ea4be" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1280" height="720" fill="#0d1b2a" />
+  <rect width="1280" height="720" fill="url(#leftGlow)" />
+  <rect width="1280" height="720" fill="url(#navyGlow)" />
+  <rect width="1280" height="720" fill="url(#dotGrid)" />
+
+  <!-- Outer Editorial Blueprint Frame -->
+  <rect x="28" y="28" width="1224" height="664" rx="14" fill="none" stroke="#c9a258" stroke-opacity="0.28" stroke-width="1.2" />
+  <rect x="38" y="38" width="1204" height="644" rx="10" fill="none" stroke="#f7f5f0" stroke-opacity="0.06" stroke-width="1" />
+
+  <!-- Header -->
+  <g font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <line x1="76" y1="88" x2="104" y2="88" stroke="#c9a258" stroke-width="1.8" />
+    <text x="116" y="93" fill="#c9a258" font-size="13" font-weight="600" letter-spacing="2.4">UTN FRRe · ARQUITECTURA DE DATOS Y ETL</text>
+    <text x="76" y="148" fill="#f7f5f0" font-size="48" font-weight="700" letter-spacing="-1">ADE 2026</text>
+    <text x="314" y="145" fill="#9fb2c7" font-size="22" font-weight="400">University Data Warehouse &amp; ETL Pipeline</text>
+
+    <!-- Top-right author pill -->
+    <rect x="1014" y="76" width="190" height="36" rx="18" fill="#13263a" stroke="#c9a258" stroke-opacity="0.4" />
+    <text x="1109" y="99" text-anchor="middle" fill="#e6d3ad" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="500">GONZALO ACOSTA</text>
+  </g>
+
+  <!-- Subtle Header Divider -->
+  <line x1="76" y1="178" x2="1204" y2="178" stroke="#f7f5f0" stroke-opacity="0.1" />
+
+  <!-- Python ETL Orchestration Bar (above stages 2-4) -->
+  <g font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="330" y="212" width="580" height="58" rx="10" fill="#13263a" stroke="#c9a258" stroke-opacity="0.55" stroke-width="1.3" />
+    <text x="358" y="238" fill="#c9a258" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600" letter-spacing="1.4">ORQUESTADOR PYTHON · orquestador.py</text>
+    <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" fill="#f7f5f0">
+      <rect x="358" y="246" width="84" height="18" rx="4" fill="#1c3550" />
+      <text x="400" y="259" text-anchor="middle">Python 3</text>
+      <rect x="452" y="246" width="76" height="18" rx="4" fill="#1c3550" />
+      <text x="490" y="259" text-anchor="middle">Pandas</text>
+      <rect x="538" y="246" width="106" height="18" rx="4" fill="#1c3550" />
+      <text x="591" y="259" text-anchor="middle">SQLAlchemy</text>
+      <rect x="654" y="246" width="86" height="18" rx="4" fill="#1c3550" />
+      <text x="697" y="259" text-anchor="middle">PyMySQL</text>
+      <rect x="750" y="246" width="136" height="18" rx="4" fill="#1c3550" />
+      <text x="818" y="259" text-anchor="middle">logging_config</text>
+    </g>
+
+    <!-- Downward dashed control arrows -->
+    <line x1="472" y1="270" x2="472" y2="314" stroke="#8ea4be" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrowSoft)" />
+    <line x1="762" y1="270" x2="762" y2="314" stroke="#8ea4be" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrowSoft)" />
+  </g>
+
+  <!-- STAGE 1: FUENTES -->
+  <g font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="76" y="320" width="214" height="224" rx="12" fill="#112234" stroke="#365270" stroke-width="1.4" />
+    <text x="98" y="352" fill="#c9a258" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1.2">01 · FUENTES</text>
+    <text x="98" y="386" fill="#f7f5f0" font-size="22" font-weight="700">11 CSV Files</text>
+    <text x="98" y="410" fill="#9fb2c7" font-size="14">+2.0M registros operativos</text>
+
+    <!-- Mini table tags -->
+    <g font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#d4e0ec">
+      <rect x="98" y="428" width="78" height="22" rx="4" fill="#183049" />
+      <text x="137" y="443" text-anchor="middle">estudiante</text>
+      <rect x="182" y="428" width="84" height="22" rx="4" fill="#183049" />
+      <text x="224" y="443" text-anchor="middle">inscripcion</text>
+      <rect x="98" y="456" width="64" height="22" rx="4" fill="#183049" />
+      <text x="130" y="471" text-anchor="middle">examen</text>
+      <rect x="168" y="456" width="56" height="22" rx="4" fill="#183049" />
+      <text x="196" y="471" text-anchor="middle">curso</text>
+      <rect x="230" y="456" width="36" height="22" rx="4" fill="#183049" />
+      <text x="248" y="471" text-anchor="middle">+7</text>
+    </g>
+
+    <!-- Jupyter EDA chip -->
+    <rect x="98" y="496" width="168" height="30" rx="6" fill="#183049" stroke="#c9a258" stroke-opacity="0.38" />
+    <text x="182" y="516" text-anchor="middle" fill="#e6d3ad" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">Jupyter Notebook · EDA</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="290" y1="432" x2="342" y2="432" stroke="#c9a258" stroke-width="2.2" marker-end="url(#arrowGold)" />
+
+  <!-- STAGE 2: STAGING -->
+  <g font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="350" y="320" width="234" height="224" rx="12" fill="#112234" stroke="#365270" stroke-width="1.4" />
+    <text x="374" y="352" fill="#c9a258" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1.2">02 · STAGING</text>
+    <text x="374" y="386" fill="#f7f5f0" font-size="22" font-weight="700">UniversidadSTG</text>
+    <text x="374" y="410" fill="#9fb2c7" font-size="14">MySQL 8.0 · Docker</text>
+
+    <g font-size="13" fill="#d4e0ec">
+      <circle cx="382" cy="442" r="3" fill="#c9a258" />
+      <text x="394" y="447">Normalización de tipos</text>
+      <circle cx="382" cy="470" r="3" fill="#c9a258" />
+      <text x="394" y="475">Deduplicación de claves</text>
+      <circle cx="382" cy="498" r="3" fill="#c9a258" />
+      <text x="394" y="503">Validación de nulos</text>
+    </g>
+
+    <text x="374" y="528" fill="#7f96b0" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">carga_staging.py</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="584" y1="432" x2="636" y2="432" stroke="#c9a258" stroke-width="2.2" marker-end="url(#arrowGold)" />
+
+  <!-- STAGE 3: TRANSFORMACIÓN & CARGA -->
+  <g font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="644" y="320" width="234" height="224" rx="12" fill="#112234" stroke="#365270" stroke-width="1.4" />
+    <text x="668" y="352" fill="#c9a258" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1.2">03 · CARGA ETL</text>
+
+    <!-- Initial Load subcard -->
+    <rect x="666" y="370" width="190" height="68" rx="8" fill="#183049" stroke="#3d5c7c" />
+    <text x="682" y="396" fill="#f7f5f0" font-size="15" font-weight="600">Carga Inicial</text>
+    <text x="682" y="418" fill="#9fb2c7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">transformacion.py</text>
+
+    <!-- Incremental Load subcard -->
+    <rect x="666" y="452" width="190" height="72" rx="8" fill="#183049" stroke="#c9a258" stroke-opacity="0.55" />
+    <text x="682" y="478" fill="#f7f5f0" font-size="15" font-weight="600">Carga Incremental</text>
+    <text x="682" y="499" fill="#e6d3ad" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">Watermarks · UPSERT</text>
+    <text x="682" y="514" fill="#9fb2c7" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10">carga_incremental.py</text>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="878" y1="432" x2="930" y2="432" stroke="#c9a258" stroke-width="2.2" marker-end="url(#arrowGold)" />
+
+  <!-- STAGE 4: DATA WAREHOUSE (GOLD HIGHLIGHT) -->
+  <g font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="938" y="320" width="266" height="224" rx="12" fill="#14273c" stroke="#c9a258" stroke-width="2" />
+    <text x="964" y="352" fill="#e6d3ad" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="1.2">04 · DATA WAREHOUSE</text>
+    <text x="964" y="386" fill="#f7f5f0" font-size="22" font-weight="700">UniversidadDWH</text>
+    <text x="964" y="410" fill="#c9a258" font-size="14" font-weight="500">MySQL 8.0 · Esquema Estrella</text>
+
+    <!-- Mini Star Schema Graphic -->
+    <g transform="translate(1071, 466)">
+      <line x1="0" y1="0" x2="-66" y2="-18" stroke="#c9a258" stroke-opacity="0.55" stroke-width="1.3" />
+      <line x1="0" y1="0" x2="66" y2="-18" stroke="#c9a258" stroke-opacity="0.55" stroke-width="1.3" />
+      <line x1="0" y1="0" x2="-66" y2="26" stroke="#c9a258" stroke-opacity="0.55" stroke-width="1.3" />
+      <line x1="0" y1="0" x2="66" y2="26" stroke="#c9a258" stroke-opacity="0.55" stroke-width="1.3" />
+      <circle cx="-66" cy="-18" r="10" fill="#1c3550" stroke="#c9a258" stroke-opacity="0.7" />
+      <circle cx="66" cy="-18" r="10" fill="#1c3550" stroke="#c9a258" stroke-opacity="0.7" />
+      <circle cx="-66" cy="26" r="10" fill="#1c3550" stroke="#c9a258" stroke-opacity="0.7" />
+      <circle cx="66" cy="26" r="10" fill="#1c3550" stroke="#c9a258" stroke-opacity="0.7" />
+      <rect x="-34" y="-16" width="68" height="32" rx="6" fill="#c9a258" />
+      <text x="0" y="4" text-anchor="middle" fill="#0d1b2a" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700">FACT</text>
+    </g>
+
+    <text x="1071" y="528" text-anchor="middle" fill="#d4e0ec" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11">SCD Tipo 1 &amp; 2 · Deserción</text>
+  </g>
+
+  <!-- Bottom Infrastructure & Quality Rail -->
+  <g font-family="'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <rect x="76" y="590" width="1128" height="58" rx="10" fill="#102030" stroke="#f7f5f0" stroke-opacity="0.14" />
+    <text x="116" y="625" fill="#e6d3ad" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="600">INFRA &amp; CALIDAD</text>
+    <line x1="264" y1="606" x2="264" y2="632" stroke="#f7f5f0" stroke-opacity="0.14" />
+
+    <text x="300" y="625" fill="#f7f5f0" font-size="14" font-weight="500">Docker Compose</text>
+    <circle cx="445" cy="620" r="3" fill="#c9a258" />
+    <text x="470" y="625" fill="#f7f5f0" font-size="14" font-weight="500">Centralized Logging</text>
+    <circle cx="642" cy="620" r="3" fill="#c9a258" />
+    <text x="668" y="625" fill="#f7f5f0" font-size="14" font-weight="500">Tests (run_test.py)</text>
+    <circle cx="828" cy="620" r="3" fill="#c9a258" />
+    <text x="854" y="625" fill="#f7f5f0" font-size="14" font-weight="500">SQL Test Suite</text>
+    <circle cx="984" cy="620" r="3" fill="#c9a258" />
+    <text x="1010" y="625" fill="#f7f5f0" font-size="14" font-weight="500">Git &amp; Informes BI</text>
+  </g>
+</svg>

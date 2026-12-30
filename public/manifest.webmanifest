@@ -1,0 +1,19 @@
+{
+  "name": "Gonzalo Acosta — Data & Cloud Engineering",
+  "short_name": "Gonzalo Acosta",
+  "description": "Portfolio de Gonzalo Exequiel Acosta — Ingeniería de Datos, AWS Cloud, FullStack e IA Aplicada.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f9f7f2",
+  "theme_color": "#0d1b2a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
