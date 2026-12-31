@@ -544,6 +544,7 @@ export interface ModuleProjectItem {
   context: string;
   title: string;
   status: string;
+  firstPlace?: string;
   summary: string;
   detailedDescription: string;
   challenge: string;
@@ -567,6 +568,7 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       context: 'Devlights × AWS',
       title: 'Plataforma Analítica E-Commerce Olist en AWS',
       status: 'Trabajo Integrador',
+      firstPlace: '1.º puesto · Bootcamp DataCloud 5.0 (Devlights × AWS)',
       summary:
         'Sistema en la nube que toma más de 1,5 millones de registros de un e-commerce, los limpia y ordena automáticamente, y los convierte en tableros claros más un chat con IA para hacer preguntas sobre las ventas.',
       detailedDescription:
@@ -685,7 +687,8 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       module: 'fullstack',
       context: 'Devlights · HackIAthon 2026',
       title: 'INU — Alerta Temprana Geoespacial',
-      status: '1.º Puesto',
+      status: 'Trabajo Colaborativo',
+      firstPlace: '1.º puesto · HackIAthon Devlights 2026',
       summary:
         'Mapa interactivo en tiempo real que recibe reportes de inundaciones enviados por vecinos por WhatsApp o Telegram, los valida con el clima y la IA, y muestra las zonas más complicadas.',
       detailedDescription:

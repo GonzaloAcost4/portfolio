@@ -1,6 +1,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, ArrowUpRight, Copy, FileDown, Github, Image as ImageIcon, Linkedin, Mail } from 'lucide-react';
+import { FirstPlaceMedal } from './components/FirstPlaceMedal';
 import { ProjectModal } from './components/ProjectModal';
 import { TechIcon } from './components/TechIcon';
 import gonzaloPhoto from './assets/gonzalo.jpg';
@@ -329,7 +330,10 @@ export function App() {
                       <div className="entry__context">{project.context}</div>
                       <div className="entry__title-row">
                         <h3 className="entry__title">{project.title}</h3>
-                        <span className="entry__note">{project.status}</span>
+                        <span className="entry__meta-right">
+                          <span className="entry__note">{project.status}</span>
+                          {project.firstPlace && <FirstPlaceMedal title={project.firstPlace} />}
+                        </span>
                       </div>
 
                       <p className="entry__desc">{project.summary}</p>

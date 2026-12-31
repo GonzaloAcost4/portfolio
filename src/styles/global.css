@@ -572,6 +572,41 @@ button {
   color: var(--gold);
 }
 
+.entry__meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.first-place-medal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid rgba(176, 141, 71, 0.52);
+  background: linear-gradient(135deg, rgba(255, 251, 240, 0.95), rgba(241, 230, 202, 0.92));
+  color: #8b6a2c;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  box-shadow: 0 1px 4px rgba(176, 141, 71, 0.16);
+  vertical-align: middle;
+}
+
+.modal__kicker {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+}
+
 .entry__desc {
   margin: 0.45rem 0 0;
   font-size: 0.92rem;
