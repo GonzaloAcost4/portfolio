@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, ArrowUpRight, Copy, FileDown, Github, Image as ImageIcon, Linkedin, Mail } from 'lucide-react';
 import { ProjectModal } from './components/ProjectModal';
@@ -51,6 +51,7 @@ export function App() {
   const [showStickyNav, setShowStickyNav] = useState(false);
   const [activeSection, setActiveSection] = useState('sobre-mi');
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
 
   const handleCopyEmail = useCallback(async () => {
     try {
@@ -64,11 +65,16 @@ export function App() {
 
   useEffect(() => {
     const onScroll = () => {
-      setShowStickyNav(window.scrollY > 360);
+      const heroBottom = heroRef.current?.getBoundingClientRect().bottom ?? 0;
+      setShowStickyNav(heroBottom <= 0);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -133,7 +139,7 @@ export function App() {
         )}
       </AnimatePresence>
 
-      <header className="hero-band">
+      <header ref={heroRef} className="hero-band">
         <div className="hero-band__inner">
           <div className="hero__avatar">
             <img

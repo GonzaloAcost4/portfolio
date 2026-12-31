@@ -92,7 +92,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     shortTitle: 'Olist AWS Medallion',
     title: 'Plataforma Analítica E-Commerce Olist en AWS',
     context: 'Bootcamp DataCloud 5.0 — Devlights × AWS',
-    status: 'En producción · AWS',
+    status: 'Trabajo Integrador',
     statusKind: 'live',
     cardMetric: '+1,5M registros · AWS',
     summary:
@@ -204,7 +204,7 @@ cache:      in-memory LRU + manejo explícito stopReason`,
     shortTitle: 'ADE 2026 DWH & ETL',
     title: 'Data Warehouse y Pipeline ETL Universitario',
     context: 'Arquitectura de Datos y ETL — UTN FRRe',
-    status: 'Proyecto propio',
+    status: 'Trabajo Integrador',
     statusKind: 'core',
     cardMetric: '+2M registros · SCD 1 & 2',
     summary:
@@ -566,7 +566,7 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       module: 'datos',
       context: 'Devlights × AWS',
       title: 'Plataforma Analítica E-Commerce Olist en AWS',
-      status: 'En producción',
+      status: 'Trabajo Integrador',
       summary:
         'Sistema en la nube que toma más de 1,5 millones de registros de un e-commerce, los limpia y ordena automáticamente, y los convierte en tableros claros más un chat con IA para hacer preguntas sobre las ventas.',
       detailedDescription:
@@ -613,7 +613,7 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       module: 'datos',
       context: 'UTN FRRe',
       title: 'Data Warehouse y Pipeline ETL Universitario',
-      status: 'Proyecto propio',
+      status: 'Trabajo Integrador',
       summary:
         'Sistema que reúne más de 2 millones de datos académicos de 11 archivos distintos, los limpia automáticamente y los deja listos para analizar el rendimiento y la deserción estudiantil.',
       detailedDescription:
@@ -650,7 +650,7 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       module: 'fullstack',
       context: 'Seminario · UTN FRRe',
       title: 'PRISMA — CRM de Gestión de Mantenimientos',
-      status: 'En producción',
+      status: 'Trabajo Integrador',
       summary:
         'Aplicación web para que empresas y oficinas lleven el inventario de sus equipos, organicen órdenes de reparación y controlen los mantenimientos en un solo lugar, incluso desde el celular.',
       detailedDescription:
@@ -726,7 +726,7 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       module: 'ia',
       context: 'Oracle ONE · Alura',
       title: 'Agente Conversacional con RAG',
-      status: 'App en vivo',
+      status: 'Trabajo Integrador',
       summary:
         'Asistente con IA al que podés subirle documentos PDF y hacerle preguntas en lenguaje común; responde en segundos citando exactamente de qué archivo sacó la información.',
       detailedDescription:
@@ -752,7 +752,7 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       module: 'ia',
       context: 'AWS Learning Day · UTN FRRe',
       title: 'Agente de IA y Workshop de Prompt Engineering en AWS',
-      status: 'Documentación pública',
+      status: 'Workshop AWS',
       summary:
         'Guía práctica y agente de IA armado sobre Amazon Bedrock para responder consultas con documentos reales, aplicando técnicas claras de diseño de prompts y despliegue en AWS.',
       detailedDescription:
