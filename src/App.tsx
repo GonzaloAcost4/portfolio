@@ -410,15 +410,34 @@ export function App() {
               </div>
             </div>
 
-            {CERTIFICATIONS.map((cert) => (
-              <div key={cert.name} className="ledger__row">
-                <div className="ledger__code">{cert.code}</div>
-                <div>
-                  <div className="ledger__name">{cert.name}</div>
-                  <div className="ledger__issuer">{cert.issuer}</div>
+            {CERTIFICATIONS.map((cert) =>
+              cert.credentialUrl ? (
+                <a
+                  key={cert.name}
+                  href={cert.credentialUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ledger__row ledger__row--link"
+                >
+                  <div className="ledger__code">{cert.code}</div>
+                  <div>
+                    <div className="ledger__name">
+                      {cert.name}
+                      <ArrowUpRight size={13} className="ledger__arrow" aria-hidden="true" />
+                    </div>
+                    <div className="ledger__issuer">{cert.issuer}</div>
+                  </div>
+                </a>
+              ) : (
+                <div key={cert.name} className="ledger__row">
+                  <div className="ledger__code">{cert.code}</div>
+                  <div>
+                    <div className="ledger__name">{cert.name}</div>
+                    <div className="ledger__issuer">{cert.issuer}</div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ),
+            )}
           </div>
         </section>
 

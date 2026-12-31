@@ -700,6 +700,35 @@ button {
   border-bottom: 1px solid var(--border);
 }
 
+.ledger__row--link {
+  border-radius: 8px;
+  padding: 0.85rem 0.65rem;
+  margin: 0 -0.65rem;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.ledger__row--link:hover {
+  background: rgba(241, 235, 224, 0.72);
+}
+
+.ledger__row--link .ledger__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ledger__arrow {
+  color: var(--gold);
+  opacity: 0.75;
+  flex-shrink: 0;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.ledger__row--link:hover .ledger__arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
 .ledger__row:last-child {
   border-bottom: none;
 }
@@ -1108,6 +1137,10 @@ button {
     grid-template-columns: 112px 1fr;
     align-items: baseline;
     padding: 1rem 0;
+  }
+
+  .ledger__row--link {
+    padding: 1rem 0.65rem;
   }
 
   .stack-grid {

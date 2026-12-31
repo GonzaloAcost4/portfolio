@@ -56,6 +56,7 @@ export interface Certification {
   code: string;
   issuer: string;
   highlight?: boolean;
+  credentialUrl?: string;
 }
 
 export interface StackGroup {
@@ -454,23 +455,30 @@ export const CERTIFICATIONS: Certification[] = [
     code: '2026',
     issuer: 'Amazon Web Services',
     highlight: true,
+    credentialUrl:
+      'https://www.credly.com/badges/c785c222-0140-4345-bb77-96af745fbfa8/linked_in_profile',
   },
   {
     name: 'AWS Certified AI Practitioner',
     code: '2026',
     issuer: 'Amazon Web Services',
     highlight: true,
+    credentialUrl:
+      'https://www.credly.com/badges/7ed3ec80-d93e-482b-8b18-7578d63ae28b/linked_in_profile',
   },
   {
     name: 'OCI Certified AI Foundations Associate',
     code: '2026',
     issuer: 'Oracle Cloud Infrastructure',
     highlight: true,
+    credentialUrl:
+      'https://catalog-education.oracle.com/ords/certview/sharebadge?id=FA4556BD5F22581B636A94B025BEBDA76FD6D28015830E86CCEFDFCFCAF96587',
   },
   {
     name: 'Bootcamp DataCloud 5.0',
     code: '2026',
     issuer: 'Devlights × AWS',
+    credentialUrl: 'https://academy.devlights.com/certificados/82XC2ZAJMB',
   },
   {
     name: 'ONE Tech AI Builder',
@@ -481,6 +489,7 @@ export const CERTIFICATIONS: Certification[] = [
     name: 'Desarrollo basado en Agentes con Kiro',
     code: '2026',
     issuer: 'AWS / CódigoFacilito',
+    credentialUrl: 'https://codigofacilito.com/certificates/102489f9-8129-424b-9c7c-32ae1cb70947',
   },
 ];
 
