@@ -6,8 +6,8 @@ export function FirstPlaceMedal({ title = '1.º puesto' }: FirstPlaceMedalProps)
   return (
     <span className="corner-medal" title={title} aria-label={title}>
       <svg
-        width="36"
-        height="46"
+        width="34"
+        height="44"
         viewBox="0 0 64 82"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
