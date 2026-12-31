@@ -483,11 +483,13 @@ export const CERTIFICATIONS: Certification[] = [
     code: '2026',
     issuer: 'Devlights × AWS',
     credentialUrl: 'https://academy.devlights.com/certificados/82XC2ZAJMB',
+    badgeImage: './badges/devlights.png',
   },
   {
     name: 'ONE Tech AI Builder',
     code: '2026',
     issuer: 'Oracle / Alura Latam',
+    badgeImage: './badges/alura.png',
   },
   {
     name: 'Desarrollo basado en Agentes con Kiro',

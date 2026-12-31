@@ -7,7 +7,6 @@ import {
   Copy,
   FileDown,
   Github,
-  GraduationCap,
   Image as ImageIcon,
   Linkedin,
   Mail,
@@ -414,8 +413,8 @@ export function App() {
 
           <div className="ledger">
             <div className="ledger__row">
-              <div className="ledger__badge ledger__badge--icon" aria-hidden="true">
-                <GraduationCap size={20} strokeWidth={1.7} />
+              <div className="ledger__badge">
+                <img src="./badges/utn.png" alt="Logo de UTN" loading="lazy" />
               </div>
               <div>
                 <div className="ledger__name">Ingeniería en Sistemas de Información</div>
