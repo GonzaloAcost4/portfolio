@@ -718,6 +718,10 @@ button {
   display: block;
 }
 
+.ledger__badge img[src*='oci-ai'] {
+  transform: scale(1.42);
+}
+
 .ledger__badge--icon {
   background: var(--beige);
   border: 1px solid var(--border);
