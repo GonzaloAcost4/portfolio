@@ -585,7 +585,7 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       context: 'Devlights × AWS',
       title: 'Plataforma Analítica E-Commerce Olist en AWS',
       status: 'Trabajo Integrador',
-      firstPlace: '1.º puesto · Bootcamp DataCloud 5.0 (Devlights × AWS)',
+      firstPlace: '1.º puesto · Bootcamp DataCloud 5.0',
       summary:
         'Agarramos más de 1,5 millones de registros de ventas reales de un e-commerce, los limpiamos de forma automática en AWS y los llevamos a tableros claros con un chat para preguntar sobre las ventas.',
       detailedDescription:
@@ -705,7 +705,7 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       context: 'Devlights · HackIAthon 2026',
       title: 'INU — Alerta Temprana Geoespacial',
       status: 'Trabajo Colaborativo',
-      firstPlace: '1.º puesto · HackIAthon Devlights 2026',
+      firstPlace: '1.º puesto',
       summary:
         'Mapa en tiempo real que junta reportes de inundaciones mandados por vecinos por WhatsApp o Telegram, los cruza con el clima y la IA, y marca dónde está más complicado.',
       detailedDescription:
