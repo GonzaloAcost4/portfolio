@@ -167,9 +167,9 @@ export function App() {
           </p>
 
           <p className="hero__statement">
-            Vivo en Resistencia, Chaco, y estoy en 5.º año de Ingeniería en Sistemas en la UTN
-            FRRe. Construyo pipelines de datos, aplicaciones web y soluciones con IA pensadas para
-            funcionar bien y durar.
+            Vivo en Resistencia, Chaco y estoy en 5.º año de Ingeniería en Sistemas en la UTN FRRe.
+            Me gusta armar pipelines de datos, aplicaciones web y herramientas con IA que funcionen
+            en el día a día y se entiendan sin vueltas.
           </p>
 
           <div className="hero__pills">
@@ -248,27 +248,27 @@ export function App() {
             <article className="about-block">
               <h3 className="about-block__title">Pasado</h3>
               <p className="about-block__text">
-                Empecé Ingeniería en Sistemas en la UTN FRRe queriendo entender cómo funcionan las
-                cosas por dentro: bases de datos, servidores y código útil. Esa curiosidad me llevó
-                a enfocarme en datos e infraestructura.
+                Arranqué Ingeniería en Sistemas en la UTN FRRe porque me daba curiosidad entender
+                cómo funciona todo atrás de la pantalla. De a poco me fui metiendo en bases de
+                datos, servidores y código para resolver cosas reales.
               </p>
             </article>
 
             <article className="about-block">
               <h3 className="about-block__title">Presente</h3>
               <p className="about-block__text">
-                Curso 5.º año y cuento con certificaciones en AWS Cloud y AI. Combino desarrollo
-                con Python, SQL, AWS y Next.js con la misma constancia que aplico fuera de la
-                pantalla: entrenar, medir avances y mejorar de a poco.
+                Hoy curso 5.º año, sigo certificándome en cloud e IA y laburo bastante con Python,
+                SQL, AWS y React. Me tomo el desarrollo igual que el gym: constancia, ir midiendo lo
+                que hago y mejorar un poco cada semana.
               </p>
             </article>
 
             <article className="about-block about-block--center">
               <h3 className="about-block__title">Futuro</h3>
               <p className="about-block__text">
-                Quiero integrarme a un equipo donde pueda trabajar en proyectos reales de Data y
-                Cloud, aprender de gente con más recorrido y construir sistemas claros, mantenibles
-                y que aporten valor.
+                Busco sumarme a un equipo donde haya problemas concretos de datos o cloud para
+                resolver, aprender de gente que ya tiene camino recorrido y seguir creciendo con
+                proyectos que realmente se usen.
               </p>
             </article>
           </div>

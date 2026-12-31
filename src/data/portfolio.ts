@@ -489,6 +489,7 @@ export const CERTIFICATIONS: Certification[] = [
     name: 'ONE Tech AI Builder',
     code: '2026',
     issuer: 'Oracle / Alura Latam',
+    credentialUrl: 'https://cursos.alura.com.br/certificate/2c7d10d7-8951-4b3a-abf7-d93999ca313b?lang=pt_BR',
     badgeImage: './badges/alura.png',
   },
   {
@@ -586,18 +587,18 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       status: 'Trabajo Integrador',
       firstPlace: '1.º puesto · Bootcamp DataCloud 5.0 (Devlights × AWS)',
       summary:
-        'Sistema en la nube que toma más de 1,5 millones de registros de un e-commerce, los limpia y ordena automáticamente, y los convierte en tableros claros más un chat con IA para hacer preguntas sobre las ventas.',
+        'Agarramos más de 1,5 millones de registros de ventas reales de un e-commerce, los limpiamos de forma automática en AWS y los llevamos a tableros claros con un chat para preguntar sobre las ventas.',
       detailedDescription:
-        'Este proyecto nació como trabajo final del Bootcamp DataCloud 5.0 (Devlights × AWS). Tomamos los datos reales de Olist, una tienda online brasileña con ventas, productos, clientes, envíos y reseñas, y armamos todo el camino automático en la nube de Amazon (AWS): desde que se extraen los datos crudos cada día hasta que aparecen en tableros fáciles de leer en Metabase y en un asistente con IA al que podés preguntarle cosas como “¿qué categoría vendió más este año?” en español común.',
+        'Fue nuestro trabajo final en el Bootcamp DataCloud 5.0 de Devlights con AWS. Usamos datos reales de Olist, una tienda online brasileña con ventas, productos, clientes, envíos y reseñas, y armamos todo el circuito en la nube: los datos entran solos cada día, se limpian y terminan en tableros de Metabase y en un asistente al que le podés preguntar en español común qué se vendió más o cómo fueron las entregas.',
       challenge:
-        'Los datos originales venían repartidos en 11 tablas distintas, con ciudades/códigos postales duplicados y fechas de entrega con errores. Había que unificar todo sin que se pierda ni un solo peso en los totales, y asegurarnos de que el chat con IA respondiera solo con información real y sin poder modificar la base de datos.',
+        'Los datos venían repartidos en 11 tablas distintas, con códigos postales repetidos y fechas de entrega rotas. Teníamos que juntar todo sin perder ni un centavo en los totales y evitar que el chat con IA pudiera tocar la base o inventar números.',
       contributions: [
-        'Armé el proceso automático en Python que toma los datos crudos, los limpia paso a paso (capas Bronce, Plata y Oro) y verifica automáticamente que los números y ventas cierren exactos.',
-        'Ordené la información en un modelo pensado para análisis rápido, corrigiendo duplicados geográficos y errores de fechas antes de mostrarla en los tableros.',
-        'Automaticé el guardado de copias de seguridad en la nube (Amazon S3) y mejoré el chat con IA para que responda más rápido, no invente datos y avise claramente si ocurre un error.',
+        'Armé el proceso en Python que agarra los datos crudos, los va limpiando por etapas (Bronce, Plata y Oro) y chequea que los totales de pedidos y montos cierren.',
+        'Corregí duplicados de ubicación y fechas raras antes de dejar las tablas listas para consultar en los tableros.',
+        'Automaticé el guardado de copias en Amazon S3 y mejoré el chat con IA para que responda más rápido con caché, no se salga de tema y avise bien si algo falla.',
       ],
       myRole:
-        'En el equipo de trabajo me encargué del proceso de limpieza y carga de datos en Python, del guardado automático en Amazon S3 y de reforzar la seguridad y velocidad del asistente con IA.',
+        'En el equipo me encargué del pipeline en Python, de subir los respaldos a S3 y de pulir la seguridad y velocidad del chat con IA en Bedrock.',
       metric: '+1,5M registros · R$ 15,84M auditados',
       stack: [
         'AWS Lambda',
@@ -633,18 +634,18 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       title: 'Data Warehouse y Pipeline ETL Universitario',
       status: 'Trabajo Integrador',
       summary:
-        'Sistema que reúne más de 2 millones de datos académicos de 11 archivos distintos, los limpia automáticamente y los deja listos para analizar el rendimiento y la deserción estudiantil.',
+        'Junté más de 2 millones de datos académicos de 11 archivos distintos para limpiarlos y dejarlos listos para analizar cómo rinden los alumnos y detectar abandono a tiempo.',
       detailedDescription:
-        'Es un proyecto universitario donde diseñé desde cero una base de datos pensada para responder preguntas clave de una facultad: cuántos alumnos ingresan, en qué materias se traban y quiénes corren riesgo de abandonar. Toma 11 archivos con información de estudiantes, cursos, docentes y exámenes, los depura y los actualiza sumando solo los datos nuevos en cada corrida.',
+        'Trabajo integrador de la materia Análisis de Datos Empresariales. Armé desde cero una base pensada para contestar preguntas típicas de una universidad: cuántos entran, en qué materias se traban y quiénes pueden llegar a dejar. Toma 11 CSV con alumnos, cursos, docentes y exámenes, los depura y cuando llega información nueva carga solo lo que cambió.',
       challenge:
-        'Cuando un estudiante cambia de carrera o de estado, una base común sobrescribe el dato anterior y se pierde la historia. El reto fue procesar más de 2 millones de filas manteniendo un historial fiel de cada cambio y logrando que las actualizaciones diarias sean rápidas y sin duplicados.',
+        'En una base común, si un alumno cambia de carrera o estado, pisás el dato viejo y perdés su historia. La idea era guardar todos esos cambios sobre más de 2 millones de filas sin que cada actualización tardara una eternidad ni generara duplicados.',
       contributions: [
-        'Diseñé la estructura de las bases de datos en MySQL y programé todo el proceso automático de extracción, limpieza y carga en Python.',
-        'Creé reglas para conservar el historial de cambios de los alumnos, eliminar registros repetidos y detectar automáticamente posibles casos de deserción.',
-        'Implementé actualizaciones incrementales (solo procesa lo nuevo), un registro detallado de lo que pasó en cada ejecución y pruebas automáticas dentro de Docker para que cualquiera pueda correrlo igual.',
+        'Diseñé las tablas en MySQL y programé todo el flujo de extracción, limpieza y carga en Python.',
+        'Sumé reglas para guardar el historial de cambios de cada alumno, sacar repetidos y marcar posibles casos de deserción.',
+        'Hice la carga incremental para procesar solo novedades, dejé logs claros de cada corrida y lo empaqueté en Docker con pruebas para poder correrlo igual en cualquier PC.',
       ],
       myRole:
-        'Proyecto desarrollado de punta a punta: diseño de las bases de datos, programación del flujo automático en Python, pruebas y configuración reproducible.',
+        'Diseño del modelo de datos, programación del ETL completo en Python, logs, tests y armado en Docker.',
       metric: '+2M registros · 11 fuentes · SCD 1 & 2',
       stack: [
         'Python',
@@ -670,18 +671,18 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       title: 'PRISMA — CRM de Gestión de Mantenimientos',
       status: 'Trabajo Integrador',
       summary:
-        'Aplicación web para que empresas y oficinas lleven el inventario de sus equipos, organicen órdenes de reparación y controlen los mantenimientos en un solo lugar, incluso desde el celular.',
+        'App web y móvil para que empresas lleven el inventario de equipos, organicen órdenes de reparación y sigan los mantenimientos sin depender de planillas ni mensajes sueltos.',
       detailedDescription:
-        'PRISMA reemplaza las planillas de Excel y los mensajes sueltos en el área de mantenimiento técnico. Permite registrar equipos, ubicaciones y proveedores externos, abrir tickets y órdenes de reparación (preventivas o urgentes), asignar tareas a técnicos en tiempo real y ver métricas del estado del servicio. Además funciona como app móvil instalable con escaneo de códigos QR y lectura automática de etiquetas desde la cámara.',
+        'PRISMA nació para ordenar el día a día de un área de mantenimiento técnico. Permite cargar equipos, ubicaciones y proveedores, abrir tickets y órdenes de reparación (programadas o urgentes), asignar técnicos en vivo y ver cómo viene el servicio en gráficos claros. También se puede instalar en el celular para escanear códigos QR o leer etiquetas con la cámara.',
       challenge:
-        'Centralizar todo el ciclo de vida de cada equipo sin que se mezclen las tareas programadas con las reparaciones urgentes, logrando una herramienta rápida y cómoda para que los técnicos carguen avances directamente desde el lugar donde están trabajando.',
+        'Unificar todo el seguimiento de cada equipo sin que los mantenimientos preventivos bloquearan las reparaciones urgentes, y lograr que usarlo desde el teléfono en campo fuera rápido y cómodo.',
       contributions: [
-        'Participé en el desarrollo de las pantallas principales de la plataforma: panel de análisis, inventario de equipos, órdenes de mantenimiento, tareas del técnico, ubicaciones y usuarios.',
-        'Mejoré las reglas de la base de datos en Supabase para evitar bloqueos entre mantenimientos preventivos y correctivos, controlar fechas de garantía y permitir reabrir órdenes cuando hace falta.',
-        'La aplicación integra actualizaciones en vivo, gráficos claros de seguimiento y herramientas prácticas de campo como escaneo QR/barras y lectura de texto en fotos.',
+        'Trabajé en las pantallas principales: panel de análisis, inventario, órdenes de mantenimiento, tareas de técnicos, ubicaciones y usuarios.',
+        'Ajusté reglas en la base de Supabase para evitar cruces entre órdenes preventivas y correctivas, controlar garantías y permitir reabrir tareas cuando hace falta.',
+        'Integra actualizaciones en tiempo real, gráficos de seguimiento y herramientas prácticas como escaneo QR/barras y lectura de texto en fotos.',
       ],
       myRole:
-        'Trabajo colaborativo fullstack enfocado en las vistas de la aplicación web, la conexión en tiempo real con la base de datos y las reglas SQL de las órdenes de reparación.',
+        'Desarrollo fullstack en equipo: vistas web, conexión en vivo con Supabase y reglas SQL de las órdenes de reparación.',
       metric: 'PWA · Supabase Realtime · QR/OCR · Recharts',
       stack: [
         'React',
@@ -706,18 +707,18 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       status: 'Trabajo Colaborativo',
       firstPlace: '1.º puesto · HackIAthon Devlights 2026',
       summary:
-        'Mapa interactivo en tiempo real que recibe reportes de inundaciones enviados por vecinos por WhatsApp o Telegram, los valida con el clima y la IA, y muestra las zonas más complicadas.',
+        'Mapa en tiempo real que junta reportes de inundaciones mandados por vecinos por WhatsApp o Telegram, los cruza con el clima y la IA, y marca dónde está más complicado.',
       detailedDescription:
-        'Ganador del 1.º puesto en la HackIAthon de Devlights 2026. Cuando llueve fuerte en Corrientes o Resistencia, cualquier persona puede mandar un mensaje, un audio o una foto por WhatsApp o Telegram avisando dónde hay agua acumulada. El sistema entiende el mensaje con IA, lo cruza con el pronóstico real de esa ubicación y lo muestra en un mapa de calor fácil de leer junto con centros de evacuación y atención médica.',
+        'Proyecto ganador del 1.º puesto en la HackIAthon de Devlights 2026. Cuando llueve fuerte en Corrientes o Resistencia, cualquiera puede avisar por WhatsApp o Telegram mandando texto, audio o foto. La plataforma entiende el mensaje con IA, lo valida con el clima de esa zona y lo pinta en un mapa de calor junto con centros de evacuación y atención médica.',
       challenge:
-        'Durante una tormenta la gente manda avisos apurados, con direcciones incompletas o audios cortos. El desafío fue transformar esos mensajes desordenados en alertas claras y confiables al instante, dando más peso a los reportes recientes que a los viejos.',
+        'En medio de una tormenta la gente avisa rápido, con audios cortos o direcciones incompletas. Había que convertir esos mensajes desordenados en alertas útiles al instante, dándole prioridad a lo más reciente.',
       contributions: [
-        'Construimos bots en WhatsApp y Telegram que guían al usuario paso a paso para enviar el reporte con su ubicación y foto de evidencia.',
-        'Integramos inteligencia artificial (Gemini y Groq como respaldo) para entender audios y fotos, validar direcciones contra los catálogos oficiales de calles y cruzarlos con el clima actual.',
-        'Armamos el mapa interactivo con zonas de riesgo según la gravedad y el paso del tiempo, más acceso directo a los canales de ayuda y centros cercanos.',
+        'Armamos bots en WhatsApp y Telegram que guían al usuario paso a paso para mandar ubicación y foto.',
+        'Conectamos Gemini (con Groq de respaldo) para entender audios e imágenes, validar calles contra los catálogos oficiales y cruzar todo con el clima actual.',
+        'Construimos el mapa interactivo con zonas de riesgo según gravedad y antigüedad, más accesos rápidos a ayuda y centros cercanos.',
       ],
       myRole:
-        'Dentro del Equipo 11 ganador del 1.º puesto, trabajé en la integración del flujo de reportes, en mostrar ubicaciones más claras y cortas en el mapa y en simplificar las ventanas de detalle.',
+        'En el Equipo 11 me tocó integrar parte del flujo de reportes, hacer más cortas y legibles las ubicaciones en el mapa y simplificar las ventanas de detalle.',
       metric: 'PostGIS · Next.js 16 · Gemini + Groq',
       stack: [
         'Next.js',
@@ -747,18 +748,18 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       title: 'Agente Conversacional con RAG',
       status: 'Trabajo Integrador',
       summary:
-        'Asistente con IA al que podés subirle documentos PDF y hacerle preguntas en lenguaje común; responde en segundos citando exactamente de qué archivo sacó la información.',
+        'Un chat con IA al que le cargás documentos PDF y te responde preguntas en lenguaje común citando exactamente de qué archivo sacó cada dato.',
       detailedDescription:
-        'Un chat inteligente diseñado para consultar rápido documentación extensa sin tener que leer cientos de páginas. En lugar de inventar respuestas generales, busca primero los párrafos relevantes dentro de los PDFs cargados en su base de conocimiento y construye una respuesta clara indicando las fuentes que usó. Está empaquetado con Docker y publicado en internet listo para probar.',
+        'Lo armé para consultar documentación larga sin tener que ponerse a leer cientos de páginas. En vez de tirar respuestas genéricas, primero busca los fragmentos que importan dentro de los PDFs cargados y después arma la respuesta indicando las fuentes. Está empaquetado con Docker y subido online para probarlo directo.',
       challenge:
-        'Lograr que la IA responda únicamente con datos respaldados por los documentos cargados, manteniendo el código ordenado y fácil de actualizar cuando se agregan archivos nuevos.',
+        'Hacer que el modelo se apegue solo a lo que dicen los documentos cargados, sin inventar, y dejar el código prolijo para poder sumar archivos nuevos fácil.',
       contributions: [
-        'Organicé el proyecto en módulos simples y fáciles de mantener: lectura y búsqueda en documentos, lógica del chat y configuración.',
-        'Implementé la búsqueda semántica sobre PDFs usando ChromaDB y LangChain junto con el modelo rápido de Groq para dar respuestas casi al instante.',
-        'Sumé pruebas automáticas, empaqueté la aplicación con Docker y la dejé desplegada online para que cualquiera pueda probarla desde el navegador.',
+        'Separé el proyecto en módulos claros: lectura y búsqueda en documentos, lógica del chat y configuración.',
+        'Armé la búsqueda semántica sobre PDFs con ChromaDB y LangChain, usando Groq para que las respuestas salgan rápido.',
+        'Agregué tests, lo dockericé y lo publiqué online para que cualquiera pueda entrar a probarlo.',
       ],
       myRole:
-        'Diseño, programación completa, pruebas, armado con Docker y publicación en vivo de la aplicación.',
+        'Desarrollo completo de punta a punta: código, pruebas, Docker y despliegue.',
       metric: 'RAG · ChromaDB · Docker + Render',
       stack: ['Python', 'LangChain', 'ChromaDB', 'Groq', 'Streamlit', 'Docker', 'Pytest', 'Render'],
       image: './projects/rag.png',
@@ -773,18 +774,18 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       title: 'Agente de IA y Workshop de Prompt Engineering en AWS',
       status: 'Workshop AWS',
       summary:
-        'Guía práctica y agente de IA armado sobre Amazon Bedrock para responder consultas con documentos reales, aplicando técnicas claras de diseño de prompts y despliegue en AWS.',
+        'Taller práctico donde armamos un asistente de la UTN FRRe en Amazon Bedrock y escribimos una guía simple para aprender a hacer buenos prompts y evitar que la IA invente.',
       detailedDescription:
-        'Material y laboratorio desarrollado en el marco del AWS Learning Day en Resistencia, Chaco. Combina la creación de un asistente conversacional conectado a documentos PDF de la facultad usando Amazon Bedrock con una guía práctica de Prompt Engineering pensada para que cualquier persona aprenda a estructurar instrucciones claras, evitar respuestas inventadas y probar su propio agente.',
+        'Material y práctica del AWS Learning Day en Resistencia. La idea fue bajar a tierra cómo crear un chatbot conectado a PDFs reales de la facultad con Amazon Bedrock y explicar con ejemplos claros cómo redactar buenas instrucciones, poner límites y probar que las respuestas sean confiables.',
       challenge:
-        'Explicar de forma sencilla y práctica cómo pasar de una pregunta ambigua a un asistente confiable en la nube, asegurando que el modelo responda solo con información real de los documentos y sepa derivar cuando falta un dato.',
+        'Explicar conceptos de IA generativa y diseño de prompts de una manera simple y aplicable, para que cualquiera pudiera llevarse su propio asistente funcionando sin perderse en teoría.',
       contributions: [
-        'Construí la sección de Prompt Engineering con principios básicos, 5 técnicas prácticas (ejemplos, razonamiento paso a paso, orden secuencial, rol y límites), errores comunes y una checklist de verificación.',
-        'Armé la plantilla base del prompt y las reglas de grounding para el asistente de la UTN FRRe conectado a la guía académica en PDF.',
-        'Integrado dentro del flujo completo del taller sobre Amazon Bedrock, S3 Vectors, AWS Lambda, API Gateway, AWS Amplify y CloudFormation.',
+        'Redacté la guía de Prompt Engineering con principios básicos, 5 técnicas con ejemplos, errores típicos y una checklist rápida.',
+        'Configuré la plantilla del prompt y las reglas del asistente UTN FRRe para responder solo con la guía académica en PDF.',
+        'Todo integrado sobre Amazon Bedrock, S3 Vectors, Lambda, API Gateway, Amplify y CloudFormation.',
       ],
       myRole:
-        'Diseño y redacción de la guía de Prompt Engineering y configuración del agente de IA con base de conocimiento sobre Amazon Bedrock.',
+        'Armado de la guía práctica de Prompt Engineering y configuración del agente sobre Amazon Bedrock.',
       metric: 'Amazon Bedrock · Prompt Engineering · S3 Vectors',
       stack: [
         'Amazon Bedrock',
