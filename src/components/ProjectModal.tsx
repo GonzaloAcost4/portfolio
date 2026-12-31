@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Check, Copy, Image as ImageIcon, X } from 'lucide-react';
 import { FLAGSHIP_PROJECTS, type ModuleProjectItem } from '../data/portfolio';
-import { FirstPlaceMedal } from './FirstPlaceMedal';
 import { TechIcon } from './TechIcon';
 
 interface ProjectModalProps {
@@ -82,7 +81,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <div>
                 <div className="modal__kicker">
                   {project.context} · {project.status}
-                  {project.firstPlace && <FirstPlaceMedal title={project.firstPlace} />}
+                  {project.firstPlace ? ` · ${project.firstPlace}` : ''}
                 </div>
                 <h2 className="modal__title">{project.title}</h2>
               </div>

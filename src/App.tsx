@@ -308,7 +308,7 @@ export function App() {
                 return (
                   <article
                     key={project.id}
-                    className="entry"
+                    className={`entry ${project.firstPlace ? 'entry--award' : ''}`}
                     role="button"
                     tabIndex={0}
                     aria-label={`Ver detalle de ${project.title}`}
@@ -320,6 +320,8 @@ export function App() {
                       }
                     }}
                   >
+                    {project.firstPlace && <FirstPlaceMedal title={project.firstPlace} />}
+
                     <ProjectThumb
                       src={project.image}
                       alt={`Vista de ${project.title}`}
@@ -330,10 +332,7 @@ export function App() {
                       <div className="entry__context">{project.context}</div>
                       <div className="entry__title-row">
                         <h3 className="entry__title">{project.title}</h3>
-                        <span className="entry__meta-right">
-                          <span className="entry__note">{project.status}</span>
-                          {project.firstPlace && <FirstPlaceMedal title={project.firstPlace} />}
-                        </span>
+                        <span className="entry__note">{project.status}</span>
                       </div>
 
                       <p className="entry__desc">{project.summary}</p>
