@@ -414,7 +414,7 @@ export function App() {
           <div className="ledger">
             <div className="ledger__row">
               <div className="ledger__badge">
-                <img src="./badges/utn.png" alt="Logo de UTN" loading="lazy" />
+                <img src="./badges/utn.svg" alt="Logo de UTN" loading="lazy" />
               </div>
               <div>
                 <div className="ledger__name">Ingeniería en Sistemas de Información</div>
