@@ -6,78 +6,63 @@ export function FirstPlaceMedal({ title = '1.º puesto' }: FirstPlaceMedalProps)
   return (
     <span className="corner-medal" title={title} aria-label={title}>
       <svg
-        width="38"
-        height="52"
-        viewBox="0 0 64 88"
+        width="36"
+        height="46"
+        viewBox="0 0 64 82"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="medalGold" x1="12" y1="36" x2="52" y2="82" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#f6e09e" />
-            <stop offset="48%" stopColor="#d4ab53" />
+          <linearGradient id="medalGold" x1="12" y1="28" x2="52" y2="74" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#f3dc9a" />
+            <stop offset="45%" stopColor="#d4ab53" />
             <stop offset="100%" stopColor="#9c7328" />
           </linearGradient>
-          <linearGradient id="medalInner" x1="18" y1="42" x2="46" y2="76" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#fff3c7" />
+          <linearGradient id="medalInner" x1="18" y1="34" x2="46" y2="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#fff0be" />
             <stop offset="55%" stopColor="#dfb65f" />
             <stop offset="100%" stopColor="#b08431" />
           </linearGradient>
-          <linearGradient id="ribbonShade" x1="14" y1="0" x2="50" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#000000" stopOpacity="0.16" />
-            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.06" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0.16" />
-          </linearGradient>
         </defs>
 
-        {/* Straight honor ribbon (Navy / Ivory / Burgundy / Ivory / Navy) */}
-        <g>
-          <rect x="14" y="0" width="36" height="33" rx="1" fill="#0d1b2a" />
-          <rect x="19.5" y="0" width="3" height="33" fill="#e8edf3" />
-          <rect x="22.5" y="0" width="19" height="33" fill="#9f1d24" />
-          <rect x="41.5" y="0" width="3" height="33" fill="#e8edf3" />
-          <rect x="14" y="0" width="36" height="33" rx="1" fill="url(#ribbonShade)" />
-        </g>
+        {/* Ribbons */}
+        <path d="M18 0 H29 L35 28 H26 L18 0 Z" fill="#9f1d24" />
+        <path d="M22.5 0 H25.5 L31 28 H28.5 L22.5 0 Z" fill="#f9f7f2" fillOpacity="0.92" />
+        <path d="M46 0 H35 L29 28 H38 L46 0 Z" fill="#b4232c" />
+        <path d="M41.5 0 H38.5 L33 28 H35.5 L41.5 0 Z" fill="#f9f7f2" fillOpacity="0.92" />
 
-        {/* V-shaped gold hanger clasp */}
-        <path
-          d="M16 32 L32 40 L48 32"
-          stroke="#c99e44"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <rect x="28.5" y="38" width="7" height="6" rx="1.5" fill="#d4ab53" stroke="#9c7328" strokeWidth="1" />
+        {/* Clasp ring */}
+        <rect x="24" y="25" width="16" height="8" rx="3" fill="none" stroke="#c79b42" strokeWidth="3" />
 
-        {/* Outer medallion */}
-        <circle cx="32" cy="63" r="22" fill="url(#medalGold)" stroke="#9a7226" strokeWidth="1.2" />
-        <circle cx="32" cy="63" r="17.8" fill="url(#medalInner)" stroke="#f8e8b6" strokeWidth="1" />
+        {/* Outer medal */}
+        <circle cx="32" cy="54" r="24" fill="url(#medalGold)" stroke="#9a7226" strokeWidth="1.2" />
+        <circle cx="32" cy="54" r="19.5" fill="url(#medalInner)" stroke="#f6e3a8" strokeWidth="1" />
 
         {/* Subtle laurel arcs */}
         <path
-          d="M22.5 72 C17.5 66.5, 17.5 56.5, 23.5 51.5"
+          d="M21.5 64 C16 58, 16 47, 23 41.5"
           stroke="#9b7225"
-          strokeWidth="1.25"
+          strokeWidth="1.35"
           strokeLinecap="round"
-          strokeDasharray="2 3"
+          strokeDasharray="2 3.2"
         />
         <path
-          d="M41.5 72 C46.5 66.5, 46.5 56.5, 40.5 51.5"
+          d="M42.5 64 C48 58, 48 47, 41 41.5"
           stroke="#9b7225"
-          strokeWidth="1.25"
+          strokeWidth="1.35"
           strokeLinecap="round"
-          strokeDasharray="2 3"
+          strokeDasharray="2 3.2"
         />
 
         {/* Embossed 1 */}
         <text
           x="32"
-          y="69"
+          y="60"
           textAnchor="middle"
           fill="#6e4e15"
           fontFamily="'Newsreader', Georgia, serif"
-          fontSize="18"
+          fontSize="19"
           fontWeight="700"
         >
           1
