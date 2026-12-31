@@ -694,10 +694,34 @@ button {
 
 .ledger__row {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.2rem 1.5rem;
+  grid-template-columns: 48px 1fr;
+  gap: 0.9rem;
+  align-items: center;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--border);
+}
+
+.ledger__badge {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ledger__badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ledger__badge--icon {
+  background: var(--beige);
+  border: 1px solid var(--border);
+  color: var(--gold);
 }
 
 .ledger__row--link {
@@ -1134,9 +1158,14 @@ button {
   }
 
   .ledger__row {
-    grid-template-columns: 112px 1fr;
-    align-items: baseline;
+    grid-template-columns: 52px 1fr;
+    align-items: center;
     padding: 1rem 0;
+  }
+
+  .ledger__badge {
+    width: 52px;
+    height: 52px;
   }
 
   .ledger__row--link {

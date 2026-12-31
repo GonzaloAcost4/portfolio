@@ -57,6 +57,7 @@ export interface Certification {
   issuer: string;
   highlight?: boolean;
   credentialUrl?: string;
+  badgeImage?: string;
 }
 
 export interface StackGroup {
@@ -457,6 +458,7 @@ export const CERTIFICATIONS: Certification[] = [
     highlight: true,
     credentialUrl:
       'https://www.credly.com/badges/c785c222-0140-4345-bb77-96af745fbfa8/linked_in_profile',
+    badgeImage: './badges/aws-cloud.png',
   },
   {
     name: 'AWS Certified AI Practitioner',
@@ -465,6 +467,7 @@ export const CERTIFICATIONS: Certification[] = [
     highlight: true,
     credentialUrl:
       'https://www.credly.com/badges/7ed3ec80-d93e-482b-8b18-7578d63ae28b/linked_in_profile',
+    badgeImage: './badges/aws-ai.png',
   },
   {
     name: 'OCI Certified AI Foundations Associate',
@@ -473,6 +476,7 @@ export const CERTIFICATIONS: Certification[] = [
     highlight: true,
     credentialUrl:
       'https://catalog-education.oracle.com/ords/certview/sharebadge?id=FA4556BD5F22581B636A94B025BEBDA76FD6D28015830E86CCEFDFCFCAF96587',
+    badgeImage: './badges/oci-ai.png',
   },
   {
     name: 'Bootcamp DataCloud 5.0',
@@ -490,6 +494,7 @@ export const CERTIFICATIONS: Certification[] = [
     code: '2026',
     issuer: 'AWS / CódigoFacilito',
     credentialUrl: 'https://codigofacilito.com/certificates/102489f9-8129-424b-9c7c-32ae1cb70947',
+    badgeImage: './badges/codigofacilito.png',
   },
 ];
 

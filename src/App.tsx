@@ -1,6 +1,17 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, ArrowUpRight, Copy, FileDown, Github, Image as ImageIcon, Linkedin, Mail } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Award,
+  Check,
+  Copy,
+  FileDown,
+  Github,
+  GraduationCap,
+  Image as ImageIcon,
+  Linkedin,
+  Mail,
+} from 'lucide-react';
 import { FirstPlaceMedal } from './components/FirstPlaceMedal';
 import { ProjectModal } from './components/ProjectModal';
 import { TechIcon } from './components/TechIcon';
@@ -403,15 +414,40 @@ export function App() {
 
           <div className="ledger">
             <div className="ledger__row">
-              <div className="ledger__code">2020 — Act.</div>
+              <div className="ledger__badge ledger__badge--icon" aria-hidden="true">
+                <GraduationCap size={20} strokeWidth={1.7} />
+              </div>
               <div>
                 <div className="ledger__name">Ingeniería en Sistemas de Información</div>
-                <div className="ledger__issuer">UTN FRRe · 5.º año</div>
+                <div className="ledger__issuer">UTN FRRe · 5.º año · 2020 — Act.</div>
               </div>
             </div>
 
-            {CERTIFICATIONS.map((cert) =>
-              cert.credentialUrl ? (
+            {CERTIFICATIONS.map((cert) => {
+              const content = (
+                <>
+                  <div className={`ledger__badge ${cert.badgeImage ? '' : 'ledger__badge--icon'}`}>
+                    {cert.badgeImage ? (
+                      <img src={cert.badgeImage} alt={`Badge de ${cert.name}`} loading="lazy" />
+                    ) : (
+                      <Award size={20} strokeWidth={1.7} aria-hidden="true" />
+                    )}
+                  </div>
+                  <div>
+                    <div className="ledger__name">
+                      {cert.name}
+                      {cert.credentialUrl && (
+                        <ArrowUpRight size={13} className="ledger__arrow" aria-hidden="true" />
+                      )}
+                    </div>
+                    <div className="ledger__issuer">
+                      {cert.issuer} · {cert.code}
+                    </div>
+                  </div>
+                </>
+              );
+
+              return cert.credentialUrl ? (
                 <a
                   key={cert.name}
                   href={cert.credentialUrl}
@@ -419,25 +455,14 @@ export function App() {
                   rel="noreferrer"
                   className="ledger__row ledger__row--link"
                 >
-                  <div className="ledger__code">{cert.code}</div>
-                  <div>
-                    <div className="ledger__name">
-                      {cert.name}
-                      <ArrowUpRight size={13} className="ledger__arrow" aria-hidden="true" />
-                    </div>
-                    <div className="ledger__issuer">{cert.issuer}</div>
-                  </div>
+                  {content}
                 </a>
               ) : (
                 <div key={cert.name} className="ledger__row">
-                  <div className="ledger__code">{cert.code}</div>
-                  <div>
-                    <div className="ledger__name">{cert.name}</div>
-                    <div className="ledger__issuer">{cert.issuer}</div>
-                  </div>
+                  {content}
                 </div>
-              ),
-            )}
+              );
+            })}
           </div>
         </section>
 
