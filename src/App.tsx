@@ -201,28 +201,28 @@ export function App() {
               >
                 {t.nav.contact}
               </a>
-              <div
-                className="lang-toggle lang-toggle--nav"
-                role="group"
-                aria-label={lang === 'es' ? 'Idioma' : 'Language'}
+            </div>
+            <div
+              className="lang-toggle lang-toggle--nav"
+              role="group"
+              aria-label={lang === 'es' ? 'Idioma' : 'Language'}
+            >
+              <button
+                type="button"
+                className={`lang-toggle__btn ${lang === 'es' ? 'lang-toggle__btn--active' : ''}`}
+                onClick={() => setLang('es')}
+                aria-pressed={lang === 'es'}
               >
-                <button
-                  type="button"
-                  className={`lang-toggle__btn ${lang === 'es' ? 'lang-toggle__btn--active' : ''}`}
-                  onClick={() => setLang('es')}
-                  aria-pressed={lang === 'es'}
-                >
-                  ES
-                </button>
-                <button
-                  type="button"
-                  className={`lang-toggle__btn ${lang === 'en' ? 'lang-toggle__btn--active' : ''}`}
-                  onClick={() => setLang('en')}
-                  aria-pressed={lang === 'en'}
-                >
-                  EN
-                </button>
-              </div>
+                ES
+              </button>
+              <button
+                type="button"
+                className={`lang-toggle__btn ${lang === 'en' ? 'lang-toggle__btn--active' : ''}`}
+                onClick={() => setLang('en')}
+                aria-pressed={lang === 'en'}
+              >
+                EN
+              </button>
             </div>
           </motion.nav>
         )}
