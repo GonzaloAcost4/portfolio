@@ -79,20 +79,20 @@ export const UI_COPY = {
       title: '¿Querés...',
       pillars: [
         {
-          title: '¿ofrecer un puesto?',
+          title: 'ofrecer un puesto?',
           text: 'Estoy abierto a roles junior o trainee en Data, Cloud o FullStack, presencial en Resistencia o remoto. Si buscás sumar a alguien con base sólida y ganas de resolver, escribime.',
         },
         {
-          title: '¿conectar?',
+          title: 'conectar?',
           text: 'Siempre suma conocer gente del rubro, intercambiar ideas sobre datos, cloud o código y aprender de quienes vienen recorriendo este camino hace más tiempo.',
         },
         {
-          title: '¿armar algo juntos?',
+          title: 'armar algo juntos?',
           text: 'Me interesan los proyectos concretos: pipelines, aplicaciones web o herramientas con IA que sirvan de verdad. Si tenés un problema o una idea, charlamos.',
         },
       ],
       emailLabel: 'Email',
-      pdfLabel: 'PDF',
+      pdfLabel: 'CV',
       location: 'Resistencia, Chaco',
       backToTop: 'Volver arriba',
     },
@@ -181,7 +181,7 @@ export const UI_COPY = {
         },
       ],
       emailLabel: 'Email',
-      pdfLabel: 'PDF',
+      pdfLabel: 'CV',
       location: 'Resistencia, Chaco, Argentina',
       backToTop: 'Back to top',
     },
