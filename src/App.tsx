@@ -620,6 +620,27 @@ export function App() {
           </AnimatePresence>
         </section>
 
+        <section id="recorrido" className="section timeline-section" aria-labelledby="recorrido-heading">
+          <h2 id="recorrido-heading" className="section__title">
+            {t.timeline.title}
+          </h2>
+
+          <ol className="timeline">
+            {t.timeline.items.map((item) => (
+              <li key={item.title} className="timeline__item">
+                <span className="timeline__date">{item.date}</span>
+                <div className="timeline__body">
+                  <div className="timeline__head">
+                    <h3 className="timeline__title">{item.title}</h3>
+                    <span className="timeline__tag">{item.tag}</span>
+                  </div>
+                  <p className="timeline__detail">{item.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         <section id="certificaciones" className="section" aria-labelledby="certificaciones-heading">
           <h2 id="certificaciones-heading" className="section__title">
             {t.certs.title}

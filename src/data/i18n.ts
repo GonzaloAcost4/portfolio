@@ -72,6 +72,29 @@ export const UI_COPY = {
       degree: 'Ingeniería en Sistemas de Información',
       degreeMeta: 'UTN FRRe · 5.º año · 2020 — Act.',
     },
+    timeline: {
+      title: 'Recorrido',
+      items: [
+        {
+          date: '2026',
+          title: 'HackIAthon Devlights',
+          tag: '1.º puesto · Equipo 11',
+          detail: 'Prototipo funcional de punta a punta construido en equipo bajo presión de tiempo.',
+        },
+        {
+          date: '2026',
+          title: 'Bootcamp DataCloud 5.0 · Devlights × AWS',
+          tag: '1.º puesto · Track Data & Cloud',
+          detail: 'Cierre de cohorte defendiendo la arquitectura cloud end-to-end frente al jurado.',
+        },
+        {
+          date: '2026',
+          title: 'AWS Learning Day · Resistencia',
+          tag: 'Workshop',
+          detail: 'Práctica abierta de Prompt Engineering y agentes con Amazon Bedrock.',
+        },
+      ],
+    },
     stack: {
       title: 'Stack',
       usedIn: 'Usado en',
@@ -161,6 +184,29 @@ export const UI_COPY = {
       title: 'Certifications & education',
       degree: 'B.S. in Information Systems Engineering',
       degreeMeta: 'UTN FRRe · 5th year · 2020 — Present',
+    },
+    timeline: {
+      title: 'Highlights',
+      items: [
+        {
+          date: '2026',
+          title: 'HackIAthon Devlights',
+          tag: '1st place · Team 11',
+          detail: 'Shipped a working end-to-end prototype as a team under tight sprint time.',
+        },
+        {
+          date: '2026',
+          title: 'DataCloud Bootcamp 5.0 · Devlights × AWS',
+          tag: '1st place · Track Data & Cloud',
+          detail: 'Presented and defended the full AWS cloud architecture to conclude the cohort.',
+        },
+        {
+          date: '2026',
+          title: 'AWS Learning Day · Resistencia',
+          tag: 'Workshop',
+          detail: 'Hands-on Prompt Engineering and AI agents session on Amazon Bedrock.',
+        },
+      ],
     },
     stack: {
       title: 'Stack',
