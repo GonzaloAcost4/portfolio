@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   Award,
   Check,
-  ChevronsUp,
   Copy,
   FileDown,
   Github,
@@ -672,16 +671,6 @@ export function App() {
               {t.contact.pdfLabel}
             </a>
           </div>
-
-          <button
-            type="button"
-            className="contact-top-btn"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label={t.contact.backToTop}
-            title={t.contact.backToTop}
-          >
-            <ChevronsUp size={20} strokeWidth={1.6} aria-hidden="true" />
-          </button>
 
           <p className="footer__meta">
             {PROFILE.email} · {PROFILE.phone} · {t.contact.location}

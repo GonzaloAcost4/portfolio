@@ -428,6 +428,7 @@ button {
   background: var(--navy);
   border-color: var(--navy);
   color: var(--bg);
+  min-width: 108px;
 }
 
 .pill-btn--navy:hover {
@@ -1336,6 +1337,38 @@ button {
     padding: 0.34rem 0.68rem;
     font-size: 0.73rem;
     margin-left: 0.06rem;
+  }
+
+  .hero__pills {
+    gap: 0.32rem;
+    flex-wrap: nowrap;
+  }
+
+  .hero__pills .pill-btn {
+    height: 34px;
+    font-size: 0.78rem;
+  }
+
+  .hero__pills .pill-btn--navy {
+    min-width: 98px;
+    padding: 0 0.68rem;
+  }
+
+  .hero__pills .pill-btn--icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .hero__pills .lang-toggle {
+    height: 34px;
+    padding: 0.16rem;
+    flex-shrink: 0;
+  }
+
+  .hero__pills .lang-toggle__btn {
+    padding: 0 0.48rem;
+    font-size: 0.7rem;
   }
 
   .hero__nav {

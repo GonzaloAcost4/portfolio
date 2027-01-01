@@ -94,7 +94,6 @@ export const UI_COPY = {
       emailLabel: 'Email',
       pdfLabel: 'CV',
       location: 'Resistencia, Chaco',
-      backToTop: 'Volver arriba',
     },
     modal: {
       closeAria: 'Cerrar detalle del proyecto',
@@ -183,7 +182,6 @@ export const UI_COPY = {
       emailLabel: 'Email',
       pdfLabel: 'CV',
       location: 'Resistencia, Chaco, Argentina',
-      backToTop: 'Back to top',
     },
     modal: {
       closeAria: 'Close project details',
