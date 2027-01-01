@@ -645,6 +645,16 @@ export function App() {
               </div>
             </div>
 
+            <div className="ledger__row">
+              <div className="ledger__badge">
+                <img src="./badges/elc.jpg" alt="English Language Centre" loading="lazy" />
+              </div>
+              <div>
+                <div className="ledger__name">{t.certs.english}</div>
+                <div className="ledger__issuer">{t.certs.englishMeta}</div>
+              </div>
+            </div>
+
             {CERTIFICATIONS.map((cert) => {
               const displayName =
                 lang === 'en' ? CERT_NAME_EN[cert.name] ?? cert.name : cert.name;

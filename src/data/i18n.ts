@@ -71,6 +71,8 @@ export const UI_COPY = {
       title: 'Certificaciones y formación',
       degree: 'Ingeniería en Sistemas de Información',
       degreeMeta: 'UTN FRRe · 5.º año · 2020 — Act.',
+      english: 'Inglés — Nivel B2',
+      englishMeta: 'English Language Centre · 2013 — 2019',
     },
     stack: {
       title: 'Stack',
@@ -161,6 +163,8 @@ export const UI_COPY = {
       title: 'Certifications & education',
       degree: 'B.S. in Information Systems Engineering',
       degreeMeta: 'UTN FRRe · 5th year · 2020 — Present',
+      english: 'English — B2 Upper-Intermediate',
+      englishMeta: 'English Language Centre · 2013 — 2019',
     },
     stack: {
       title: 'Stack',
