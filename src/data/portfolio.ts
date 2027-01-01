@@ -585,7 +585,7 @@ export const PROJECTS_BY_MODULE: Record<ProjectModule, ModuleProjectItem[]> = {
       context: 'Devlights × AWS',
       title: 'Plataforma Analítica E-Commerce Olist en AWS',
       status: 'Trabajo Integrador',
-      firstPlace: '1.º puesto · Bootcamp DataCloud 5.0',
+      firstPlace: '1.º puesto · Bootcamp DataCloud 5.0 · Track Data & Cloud',
       summary:
         'Agarramos más de 1,5 millones de registros de ventas reales de un e-commerce, los limpiamos de forma automática en AWS y los llevamos a tableros claros con un chat para preguntar sobre las ventas.',
       detailedDescription:

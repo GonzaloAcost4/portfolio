@@ -215,7 +215,7 @@ export const PROJECT_EN: Record<string, ProjectTranslation> = {
   'datos-olist': {
     title: 'Olist E-Commerce Analytics Platform on AWS',
     status: 'Capstone Project',
-    firstPlace: '1st place · DataCloud Bootcamp 5.0',
+    firstPlace: '1st place · DataCloud Bootcamp 5.0 · Track Data & Cloud',
     summary:
       'We took 1.5M+ real e-commerce sales records, cleaned them automatically on AWS, and turned them into clear dashboards plus a chat interface to ask questions about sales.',
     detailedDescription:
