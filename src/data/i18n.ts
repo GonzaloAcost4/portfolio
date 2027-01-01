@@ -80,7 +80,7 @@ export const UI_COPY = {
       pillars: [
         {
           title: 'ofrecer un puesto?',
-          text: 'Estoy abierto a roles junior o trainee en Data, Cloud o FullStack, presencial en Resistencia o remoto. Si buscás sumar a alguien con base sólida y ganas de resolver, escribime.',
+          text: 'Estoy abierto a roles junior o trainee en Data, Cloud o FullStack, presencial en Resistencia o Corrientes, o remoto. Si buscás sumar a alguien con base sólida y ganas de resolver, escribime.',
         },
         {
           title: 'conectar?',
@@ -169,7 +169,7 @@ export const UI_COPY = {
       pillars: [
         {
           title: 'offer a role?',
-          text: "I'm open to junior or trainee roles in Data, Cloud, or FullStack — onsite in Resistencia or remote. If your team values solid fundamentals and ownership, reach out.",
+          text: "I'm open to junior or trainee roles in Data, Cloud, or FullStack — onsite in Resistencia or Corrientes, or remote. If your team values solid fundamentals and ownership, reach out.",
         },
         {
           title: 'connect?',
