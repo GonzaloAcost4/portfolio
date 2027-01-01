@@ -74,6 +74,8 @@ export const UI_COPY = {
     },
     stack: {
       title: 'Stack',
+      usedIn: 'Usado en',
+      generalUse: 'Uso general / entorno',
     },
     contact: {
       title: '¿Querés...',
@@ -162,6 +164,8 @@ export const UI_COPY = {
     },
     stack: {
       title: 'Stack',
+      usedIn: 'Used in',
+      generalUse: 'General / workflow',
     },
     contact: {
       title: 'Want to...',

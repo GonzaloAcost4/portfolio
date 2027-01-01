@@ -35,6 +35,42 @@ const MODULE_IDS: ProjectModule[] = ['datos', 'fullstack', 'ia'];
 
 const OVERVIEW_ICON_LIMIT = 4;
 
+const STACK_ALIASES: Record<string, string[]> = {
+  'AWS S3': ['Amazon S3', 'AWS S3'],
+  'Docker Compose': ['Docker Compose', 'Docker'],
+  Supabase: ['Supabase', 'Supabase Edge Functions'],
+  'RAG & ChromaDB': ['ChromaDB', 'RAG'],
+};
+
+const STACK_EXTRA_PROJECTS: Record<string, string[]> = {
+  'Medallion ELT': ['datos-olist'],
+  'PL/pgSQL': ['fs-prisma'],
+};
+
+const PROJECT_SHORT_LABELS: Record<string, { es: string; en: string }> = {
+  'datos-olist': { es: 'Olist AWS', en: 'Olist AWS' },
+  'datos-ade': { es: 'Análisis de Datos Univ.', en: 'University Data Analytics' },
+  'fs-prisma': { es: 'PRISMA CRM', en: 'PRISMA CRM' },
+  'fs-inu': { es: 'INU', en: 'INU' },
+  'ia-rag': { es: 'Agente RAG', en: 'RAG Agent' },
+  'ia-workshop-aws': { es: 'Workshop AWS', en: 'AWS Workshop' },
+};
+
+function getProjectsForTech(
+  tech: string,
+  projects: ModuleProjectItem[],
+  lang: Lang,
+): string[] {
+  const needles = STACK_ALIASES[tech] ?? [tech];
+  const extraIds = STACK_EXTRA_PROJECTS[tech] ?? [];
+  const matched = projects.filter(
+    (p) =>
+      extraIds.includes(p.id) ||
+      p.stack.some((s) => needles.some((n) => s.toLowerCase() === n.toLowerCase())),
+  );
+  return matched.map((p) => PROJECT_SHORT_LABELS[p.id]?.[lang] ?? p.title);
+}
+
 function getInitialLang(): Lang {
   try {
     const saved = window.localStorage.getItem('portfolio-lang');
@@ -614,12 +650,27 @@ export function App() {
                   {lang === 'en' ? STACK_GROUP_EN[group.title] ?? group.title : group.title}
                 </h3>
                 <ul className="stack-chips">
-                  {group.items.map((item) => (
-                    <li key={item} className="stack-chip">
-                      <TechIcon name={item} size={13} />
-                      <span>{item}</span>
-                    </li>
-                  ))}
+                  {group.items.map((item) => {
+                    const usedProjects = getProjectsForTech(item, allProjects, lang);
+                    const hasProjects = usedProjects.length > 0;
+
+                    return (
+                      <li key={item} className="stack-chip stack-chip--tooltip" tabIndex={0}>
+                        <TechIcon name={item} size={13} />
+                        <span>{item}</span>
+                        <span className="stack-tooltip" role="tooltip">
+                          <span className="stack-tooltip__kicker">
+                            {hasProjects ? t.stack.usedIn : t.stack.generalUse}
+                          </span>
+                          {hasProjects && (
+                            <span className="stack-tooltip__list">
+                              {usedProjects.join(' · ')}
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}

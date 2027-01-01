@@ -981,6 +981,67 @@ button {
   opacity: 1;
 }
 
+.stack-chip--tooltip {
+  position: relative;
+  cursor: default;
+}
+
+.stack-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 4px);
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  width: max-content;
+  max-width: 220px;
+  padding: 0.45rem 0.68rem;
+  border-radius: 8px;
+  background: var(--navy);
+  border: 1px solid rgba(176, 141, 71, 0.45);
+  box-shadow: 0 10px 24px rgba(13, 27, 42, 0.22);
+  color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  text-align: center;
+  line-height: 1.35;
+  transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+}
+
+.stack-tooltip::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--navy);
+}
+
+.stack-tooltip__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.stack-tooltip__list {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--bg);
+}
+
+.stack-chip--tooltip:hover .stack-tooltip,
+.stack-chip--tooltip:focus-visible .stack-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
 /* Human Section */
 .human-list {
   display: grid;
