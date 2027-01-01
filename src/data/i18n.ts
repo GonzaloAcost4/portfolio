@@ -233,7 +233,7 @@ export const PROJECT_EN: Record<string, ProjectTranslation> = {
   },
   'datos-ade': {
     context: 'UTN FRRe · Enterprise Data Analytics',
-    title: 'University Data Warehouse & ETL Pipeline',
+    title: 'University Data Analytics',
     status: 'Capstone Project',
     summary:
       'Consolidated 2M+ academic records from 11 source files, cleaned them, and modeled a warehouse to analyze student performance and detect dropouts early.',
@@ -270,7 +270,7 @@ export const PROJECT_EN: Record<string, ProjectTranslation> = {
     metric: 'PWA · Supabase Realtime · QR/OCR · Recharts',
   },
   'fs-inu': {
-    title: 'INU — Geospatial Early-Warning System',
+    title: 'INU — Early-Warning & Geospatial Monitoring System',
     status: 'Team Project',
     firstPlace: '1st place',
     summary:
