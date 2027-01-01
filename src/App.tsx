@@ -169,8 +169,6 @@ export function App() {
 
   const currentProjects = PROJECTS_BY_MODULE[activeModule].map((p) => localizeProject(p, lang));
 
-  const toggleLang = () => setLang((prev) => (prev === 'es' ? 'en' : 'es'));
-
   return (
     <>
       <AnimatePresence>
@@ -195,15 +193,6 @@ export function App() {
                   {item.label}
                 </a>
               ))}
-              <button
-                type="button"
-                className="sticky-nav__lang"
-                onClick={toggleLang}
-                aria-label={lang === 'es' ? 'Switch language to English' : 'Cambiar idioma a español'}
-                title={lang === 'es' ? 'English' : 'Español'}
-              >
-                {lang === 'es' ? 'EN' : 'ES'}
-              </button>
               <a
                 href="#contacto"
                 className={`sticky-nav__cta ${
@@ -212,32 +201,34 @@ export function App() {
               >
                 {t.nav.contact}
               </a>
+              <div
+                className="lang-toggle lang-toggle--nav"
+                role="group"
+                aria-label={lang === 'es' ? 'Idioma' : 'Language'}
+              >
+                <button
+                  type="button"
+                  className={`lang-toggle__btn ${lang === 'es' ? 'lang-toggle__btn--active' : ''}`}
+                  onClick={() => setLang('es')}
+                  aria-pressed={lang === 'es'}
+                >
+                  ES
+                </button>
+                <button
+                  type="button"
+                  className={`lang-toggle__btn ${lang === 'en' ? 'lang-toggle__btn--active' : ''}`}
+                  onClick={() => setLang('en')}
+                  aria-pressed={lang === 'en'}
+                >
+                  EN
+                </button>
+              </div>
             </div>
           </motion.nav>
         )}
       </AnimatePresence>
 
       <header ref={heroRef} className="hero-band">
-        <div className="hero-lang" role="group" aria-label={lang === 'es' ? 'Idioma' : 'Language'}>
-          <button
-            type="button"
-            className={`hero-lang__btn ${lang === 'es' ? 'hero-lang__btn--active' : ''}`}
-            onClick={() => setLang('es')}
-            aria-pressed={lang === 'es'}
-          >
-            ES
-          </button>
-          <span className="hero-lang__sep" aria-hidden="true">|</span>
-          <button
-            type="button"
-            className={`hero-lang__btn ${lang === 'en' ? 'hero-lang__btn--active' : ''}`}
-            onClick={() => setLang('en')}
-            aria-pressed={lang === 'en'}
-          >
-            EN
-          </button>
-        </div>
-
         <div className="hero-band__inner">
           <div className="hero__avatar">
             <img
@@ -304,13 +295,34 @@ export function App() {
             <a
               href="./CV-Gonzalo-Acosta.pdf"
               download="CV-Gonzalo-Exequiel-Acosta.pdf"
-              className="pill-btn"
+              className="pill-btn pill-btn--icon"
               aria-label={t.downloadPdfAria}
               title={t.downloadPdfAria}
             >
-              <FileDown size={14} aria-hidden="true" />
-              {t.downloadPdf}
+              <FileDown size={15} aria-hidden="true" />
             </a>
+            <div
+              className="lang-toggle"
+              role="group"
+              aria-label={lang === 'es' ? 'Idioma' : 'Language'}
+            >
+              <button
+                type="button"
+                className={`lang-toggle__btn ${lang === 'es' ? 'lang-toggle__btn--active' : ''}`}
+                onClick={() => setLang('es')}
+                aria-pressed={lang === 'es'}
+              >
+                ES
+              </button>
+              <button
+                type="button"
+                className={`lang-toggle__btn ${lang === 'en' ? 'lang-toggle__btn--active' : ''}`}
+                onClick={() => setLang('en')}
+                aria-pressed={lang === 'en'}
+              >
+                EN
+              </button>
+            </div>
           </div>
 
           <nav className="hero__nav" aria-label={lang === 'es' ? 'Secciones' : 'Sections'}>

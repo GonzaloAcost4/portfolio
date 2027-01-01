@@ -83,9 +83,6 @@ export const UI_COPY = {
     },
     modal: {
       closeAria: 'Cerrar detalle del proyecto',
-      tabPreview: 'Vista',
-      tabDiagram: 'Diagrama',
-      diagramHint: 'Hacé clic en una etapa para inspeccionar el detalle y el código.',
       descriptionTitle: 'Descripción detallada',
       challengeTitle: 'El desafío',
       builtTitle: 'Qué construí',
@@ -160,9 +157,6 @@ export const UI_COPY = {
     },
     modal: {
       closeAria: 'Close project details',
-      tabPreview: 'Preview',
-      tabDiagram: 'Diagram',
-      diagramHint: 'Click any stage to inspect its details and code snippet.',
       descriptionTitle: 'Overview',
       challengeTitle: 'The challenge',
       builtTitle: 'What I built',

@@ -1,14 +1,6 @@
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Copy,
-  Image as ImageIcon,
-  Network,
-  X,
-} from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Image as ImageIcon, X } from 'lucide-react';
 import { FLAGSHIP_PROJECTS, type ModuleProjectItem } from '../data/portfolio';
 import { PIPELINE_EN, UI_COPY, type Lang } from '../data/i18n';
 import { TechIcon } from './TechIcon';
@@ -21,7 +13,6 @@ interface ProjectModalProps {
 
 export function ProjectModal({ project, lang, onClose }: ProjectModalProps) {
   const [stageIndex, setStageIndex] = useState(0);
-  const [mediaView, setMediaView] = useState<'preview' | 'diagram'>('preview');
   const [copied, setCopied] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -50,7 +41,6 @@ export function ProjectModal({ project, lang, onClose }: ProjectModalProps) {
 
   useEffect(() => {
     setStageIndex(0);
-    setMediaView('preview');
     setCopied(false);
     setImgFailed(false);
   }, [project?.id]);
@@ -126,85 +116,24 @@ export function ProjectModal({ project, lang, onClose }: ProjectModalProps) {
             </div>
 
             <div className="modal__body">
-              <div className="modal__media-wrap">
-                {stages.length > 0 && (
-                  <div className="modal__view-tabs" role="tablist" aria-label="Media view">
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={mediaView === 'preview'}
-                      className={`modal__view-tab ${
-                        mediaView === 'preview' ? 'modal__view-tab--active' : ''
-                      }`}
-                      onClick={() => setMediaView('preview')}
-                    >
-                      <ImageIcon size={13} aria-hidden="true" />
-                      {t.tabPreview}
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={mediaView === 'diagram'}
-                      className={`modal__view-tab ${
-                        mediaView === 'diagram' ? 'modal__view-tab--active' : ''
-                      }`}
-                      onClick={() => setMediaView('diagram')}
-                    >
-                      <Network size={13} aria-hidden="true" />
-                      {t.tabDiagram}
-                    </button>
-                  </div>
-                )}
-
-                {mediaView === 'preview' || stages.length === 0 ? (
-                  <div className="modal__media">
-                    {!imgFailed ? (
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        onError={() => setImgFailed(true)}
-                      />
-                    ) : (
-                      <div className="entry__thumb-placeholder">
-                        <ImageIcon
-                          size={26}
-                          color="var(--gold)"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                        <span className="entry__thumb-hint">
-                          public/projects/{project.imageHint}
-                        </span>
-                      </div>
-                    )}
-                  </div>
+              <div className="modal__media">
+                {!imgFailed ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    onError={() => setImgFailed(true)}
+                  />
                 ) : (
-                  <div className="arch-diagram" aria-label={t.archTitle}>
-                    <div className="arch-diagram__track">
-                      {stages.map((node, index) => (
-                        <Fragment key={node.id}>
-                          {index > 0 && (
-                            <ArrowRight
-                              size={16}
-                              className="arch-diagram__arrow"
-                              aria-hidden="true"
-                            />
-                          )}
-                          <button
-                            type="button"
-                            className={`arch-node ${
-                              index === stageIndex ? 'arch-node--active' : ''
-                            }`}
-                            onClick={() => setStageIndex(index)}
-                          >
-                            <span className="arch-node__step">{node.stage}</span>
-                            <span className="arch-node__label">{node.label}</span>
-                            <span className="arch-node__sub">{node.sublabel}</span>
-                          </button>
-                        </Fragment>
-                      ))}
-                    </div>
-                    <p className="arch-diagram__hint">{t.diagramHint}</p>
+                  <div className="entry__thumb-placeholder">
+                    <ImageIcon
+                      size={26}
+                      color="var(--gold)"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                    <span className="entry__thumb-hint">
+                      public/projects/{project.imageHint}
+                    </span>
                   </div>
                 )}
               </div>
