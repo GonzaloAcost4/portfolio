@@ -1044,11 +1044,43 @@ button {
   color: var(--navy);
 }
 
+.stack-tooltip--left {
+  left: 0;
+  right: auto;
+  transform: translate(0, -4px);
+}
+
+.stack-tooltip--left::before,
+.stack-tooltip--left::after {
+  left: 18px;
+  transform: none;
+}
+
+.stack-tooltip--right {
+  left: auto;
+  right: 0;
+  transform: translate(0, -4px);
+}
+
+.stack-tooltip--right::before,
+.stack-tooltip--right::after {
+  left: auto;
+  right: 18px;
+  transform: none;
+}
+
 .stack-chip--tooltip:hover .stack-tooltip,
 .stack-chip--tooltip:focus-visible .stack-tooltip {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0);
+}
+
+.stack-chip--tooltip:hover .stack-tooltip--left,
+.stack-chip--tooltip:focus-visible .stack-tooltip--left,
+.stack-chip--tooltip:hover .stack-tooltip--right,
+.stack-chip--tooltip:focus-visible .stack-tooltip--right {
+  transform: translate(0, 0);
 }
 
 /* Human Section */

@@ -71,6 +71,49 @@ function getProjectsForTech(
   return matched.map((p) => PROJECT_SHORT_LABELS[p.id]?.[lang] ?? p.title);
 }
 
+function StackChipItem({
+  name,
+  kicker,
+  projectList,
+}: {
+  name: string;
+  kicker: string;
+  projectList?: string;
+}) {
+  const [align, setAlign] = useState<'center' | 'left' | 'right'>('center');
+
+  const updateAlign = (el: HTMLLIElement) => {
+    const rect = el.getBoundingClientRect();
+    const edgeMargin = 130;
+    if (rect.left + rect.width / 2 < edgeMargin) {
+      setAlign('left');
+    } else if (window.innerWidth - (rect.left + rect.width / 2) < edgeMargin) {
+      setAlign('right');
+    } else {
+      setAlign('center');
+    }
+  };
+
+  return (
+    <li
+      className="stack-chip stack-chip--tooltip"
+      tabIndex={0}
+      onMouseEnter={(e) => updateAlign(e.currentTarget)}
+      onFocus={(e) => updateAlign(e.currentTarget)}
+    >
+      <TechIcon name={name} size={13} />
+      <span>{name}</span>
+      <span
+        className={`stack-tooltip stack-tooltip--${align}`}
+        role="tooltip"
+      >
+        <span className="stack-tooltip__kicker">{kicker}</span>
+        {projectList && <span className="stack-tooltip__list">{projectList}</span>}
+      </span>
+    </li>
+  );
+}
+
 function getInitialLang(): Lang {
   try {
     const saved = window.localStorage.getItem('portfolio-lang');
@@ -655,20 +698,12 @@ export function App() {
                     const hasProjects = usedProjects.length > 0;
 
                     return (
-                      <li key={item} className="stack-chip stack-chip--tooltip" tabIndex={0}>
-                        <TechIcon name={item} size={13} />
-                        <span>{item}</span>
-                        <span className="stack-tooltip" role="tooltip">
-                          <span className="stack-tooltip__kicker">
-                            {hasProjects ? t.stack.usedIn : t.stack.generalUse}
-                          </span>
-                          {hasProjects && (
-                            <span className="stack-tooltip__list">
-                              {usedProjects.join(' · ')}
-                            </span>
-                          )}
-                        </span>
-                      </li>
+                      <StackChipItem
+                        key={item}
+                        name={item}
+                        kicker={hasProjects ? t.stack.usedIn : t.stack.generalUse}
+                        projectList={hasProjects ? usedProjects.join(' · ') : undefined}
+                      />
                     );
                   })}
                 </ul>
