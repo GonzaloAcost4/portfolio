@@ -989,20 +989,20 @@ button {
 .stack-tooltip {
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 8px);
-  transform: translate(-50%, 4px);
+  top: calc(100% + 8px);
+  transform: translate(-50%, -4px);
   z-index: 40;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
   width: max-content;
   max-width: 220px;
-  padding: 0.45rem 0.68rem;
+  padding: 0.45rem 0.72rem;
   border-radius: 8px;
-  background: var(--navy);
-  border: 1px solid rgba(176, 141, 71, 0.45);
-  box-shadow: 0 10px 24px rgba(13, 27, 42, 0.22);
-  color: var(--bg);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 20px rgba(13, 27, 42, 0.1);
+  color: var(--navy);
   display: flex;
   flex-direction: column;
   gap: 0.14rem;
@@ -1011,14 +1011,23 @@ button {
   transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
 }
 
+.stack-tooltip::before,
 .stack-tooltip::after {
   content: '';
   position: absolute;
   left: 50%;
-  top: 100%;
   transform: translateX(-50%);
   border: 5px solid transparent;
-  border-top-color: var(--navy);
+}
+
+.stack-tooltip::before {
+  bottom: 100%;
+  border-bottom-color: var(--border-strong);
+}
+
+.stack-tooltip::after {
+  bottom: calc(100% - 1px);
+  border-bottom-color: var(--bg);
 }
 
 .stack-tooltip__kicker {
@@ -1026,13 +1035,13 @@ button {
   font-size: 0.62rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--gold-light);
+  color: var(--gold);
 }
 
 .stack-tooltip__list {
   font-size: 0.74rem;
   font-weight: 500;
-  color: var(--bg);
+  color: var(--navy);
 }
 
 .stack-chip--tooltip:hover .stack-tooltip,
