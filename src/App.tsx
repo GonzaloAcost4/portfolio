@@ -121,7 +121,11 @@ function getInitialLang(): Lang {
   } catch {
     /* ignore storage errors */
   }
-  return 'es';
+  const browserLangs = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language || ''];
+  const primary = browserLangs[0]?.toLowerCase() ?? '';
+  return primary.startsWith('es') ? 'es' : 'en';
 }
 
 function localizeProject(project: ModuleProjectItem, lang: Lang): ModuleProjectItem {
@@ -170,6 +174,11 @@ export function App() {
   const heroRef = useRef<HTMLElement>(null);
 
   const t = UI_COPY[lang];
+  const cvHref = lang === 'en' ? './CV-Gonzalo-Acosta-EN.pdf' : './CV-Gonzalo-Acosta-ES.pdf';
+  const cvDownloadName =
+    lang === 'en'
+      ? 'Resume-Gonzalo-Exequiel-Acosta-EN.pdf'
+      : 'CV-Gonzalo-Exequiel-Acosta-ES.pdf';
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -422,8 +431,8 @@ export function App() {
               <Linkedin size={15} aria-hidden="true" />
             </a>
             <a
-              href="./CV-Gonzalo-Acosta.pdf"
-              download="CV-Gonzalo-Exequiel-Acosta.pdf"
+              href={cvHref}
+              download={cvDownloadName}
               className="pill-btn pill-btn--icon"
               aria-label={t.downloadPdfAria}
               title={t.downloadPdfAria}
@@ -750,8 +759,8 @@ export function App() {
               LinkedIn
             </a>
             <a
-              href="./CV-Gonzalo-Acosta.pdf"
-              download="CV-Gonzalo-Exequiel-Acosta.pdf"
+              href={cvHref}
+              download={cvDownloadName}
               className="contact-link"
             >
               {t.contact.pdfLabel}
