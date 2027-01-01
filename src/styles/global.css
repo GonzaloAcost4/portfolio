@@ -527,6 +527,18 @@ button {
   letter-spacing: -0.01em;
 }
 
+.about-block__title--bronze {
+  color: #8c5a32;
+}
+
+.about-block__title--silver {
+  color: #66707d;
+}
+
+.about-block__title--gold {
+  color: var(--gold);
+}
+
 .about-block__text {
   margin: 0;
   font-size: 0.96rem;

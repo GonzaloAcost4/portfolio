@@ -394,17 +394,17 @@ export function App() {
 
           <div className="about-pyramid">
             <article className="about-block">
-              <h3 className="about-block__title">{t.about.pastTitle}</h3>
+              <h3 className="about-block__title about-block__title--bronze">{t.about.pastTitle}</h3>
               <p className="about-block__text">{t.about.pastText}</p>
             </article>
 
             <article className="about-block">
-              <h3 className="about-block__title">{t.about.presentTitle}</h3>
+              <h3 className="about-block__title about-block__title--silver">{t.about.presentTitle}</h3>
               <p className="about-block__text">{t.about.presentText}</p>
             </article>
 
             <article className="about-block about-block--center">
-              <h3 className="about-block__title">{t.about.futureTitle}</h3>
+              <h3 className="about-block__title about-block__title--gold">{t.about.futureTitle}</h3>
               <p className="about-block__text">{t.about.futureText}</p>
             </article>
           </div>
