@@ -23,14 +23,46 @@ import {
   type ModuleProjectItem,
   type ProjectModule,
 } from './data/portfolio';
+import {
+  CERT_NAME_EN,
+  PROJECT_EN,
+  STACK_GROUP_EN,
+  UI_COPY,
+  type Lang,
+} from './data/i18n';
 
-const MODULES: { id: ProjectModule; label: string }[] = [
-  { id: 'datos', label: 'Datos' },
-  { id: 'fullstack', label: 'FullStack' },
-  { id: 'ia', label: 'IA' },
-];
+const MODULE_IDS: ProjectModule[] = ['datos', 'fullstack', 'ia'];
 
 const OVERVIEW_ICON_LIMIT = 4;
+
+function getInitialLang(): Lang {
+  try {
+    const saved = window.localStorage.getItem('portfolio-lang');
+    if (saved === 'en' || saved === 'es') return saved;
+  } catch {
+    /* ignore storage errors */
+  }
+  return 'es';
+}
+
+function localizeProject(project: ModuleProjectItem, lang: Lang): ModuleProjectItem {
+  if (lang !== 'en') return project;
+  const tr = PROJECT_EN[project.id];
+  if (!tr) return project;
+  return {
+    ...project,
+    context: tr.context ?? project.context,
+    title: tr.title ?? project.title,
+    status: tr.status ?? project.status,
+    firstPlace: tr.firstPlace ?? project.firstPlace,
+    summary: tr.summary,
+    detailedDescription: tr.detailedDescription,
+    challenge: tr.challenge,
+    contributions: tr.contributions,
+    myRole: tr.myRole,
+    metric: tr.metric ?? project.metric,
+  };
+}
 
 function ProjectThumb({ src, alt, hint }: { src: string; alt: string; hint: string }) {
   const [failed, setFailed] = useState(false);
@@ -49,20 +81,44 @@ function ProjectThumb({ src, alt, hint }: { src: string; alt: string; hint: stri
   );
 }
 
-const NAV_SECTIONS = [
-  { id: 'sobre-mi', label: 'Sobre mí' },
-  { id: 'proyectos', label: 'Proyectos' },
-  { id: 'certificaciones', label: 'Certs' },
-  { id: 'stack', label: 'Stack' },
-];
-
 export function App() {
+  const [lang, setLang] = useState<Lang>(getInitialLang);
   const [activeModule, setActiveModule] = useState<ProjectModule>('datos');
-  const [selectedProject, setSelectedProject] = useState<ModuleProjectItem | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [showStickyNav, setShowStickyNav] = useState(false);
   const [activeSection, setActiveSection] = useState('sobre-mi');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
+
+  const t = UI_COPY[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      window.localStorage.setItem('portfolio-lang', lang);
+    } catch {
+      /* ignore */
+    }
+  }, [lang]);
+
+  const navSections = [
+    { id: 'sobre-mi', label: t.nav.about },
+    { id: 'proyectos', label: t.nav.projects },
+    { id: 'certificaciones', label: t.nav.certs },
+    { id: 'stack', label: t.nav.stack },
+  ];
+
+  const allProjects = [
+    ...PROJECTS_BY_MODULE.datos,
+    ...PROJECTS_BY_MODULE.fullstack,
+    ...PROJECTS_BY_MODULE.ia,
+  ];
+  const rawSelectedProject = selectedProjectId
+    ? allProjects.find((p) => p.id === selectedProjectId) ?? null
+    : null;
+  const selectedProject = rawSelectedProject
+    ? localizeProject(rawSelectedProject, lang)
+    : null;
 
   const handleCopyEmail = useCallback(async () => {
     try {
@@ -111,7 +167,9 @@ export function App() {
     return () => observer.disconnect();
   }, []);
 
-  const currentProjects = PROJECTS_BY_MODULE[activeModule];
+  const currentProjects = PROJECTS_BY_MODULE[activeModule].map((p) => localizeProject(p, lang));
+
+  const toggleLang = () => setLang((prev) => (prev === 'es' ? 'en' : 'es'));
 
   return (
     <>
@@ -119,14 +177,14 @@ export function App() {
         {showStickyNav && (
           <motion.nav
             className="sticky-nav-wrap"
-            aria-label="Navegación fija"
+            aria-label={lang === 'es' ? 'Navegación fija' : 'Sticky navigation'}
             initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
           >
             <div className="sticky-nav">
-              {NAV_SECTIONS.map((item) => (
+              {navSections.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
@@ -137,13 +195,22 @@ export function App() {
                   {item.label}
                 </a>
               ))}
+              <button
+                type="button"
+                className="sticky-nav__lang"
+                onClick={toggleLang}
+                aria-label={lang === 'es' ? 'Switch language to English' : 'Cambiar idioma a español'}
+                title={lang === 'es' ? 'English' : 'Español'}
+              >
+                {lang === 'es' ? 'EN' : 'ES'}
+              </button>
               <a
                 href="#contacto"
                 className={`sticky-nav__cta ${
                   activeSection === 'contacto' ? 'sticky-nav__cta--active' : ''
                 }`}
               >
-                Contacto
+                {t.nav.contact}
               </a>
             </div>
           </motion.nav>
@@ -151,6 +218,26 @@ export function App() {
       </AnimatePresence>
 
       <header ref={heroRef} className="hero-band">
+        <div className="hero-lang" role="group" aria-label={lang === 'es' ? 'Idioma' : 'Language'}>
+          <button
+            type="button"
+            className={`hero-lang__btn ${lang === 'es' ? 'hero-lang__btn--active' : ''}`}
+            onClick={() => setLang('es')}
+            aria-pressed={lang === 'es'}
+          >
+            ES
+          </button>
+          <span className="hero-lang__sep" aria-hidden="true">|</span>
+          <button
+            type="button"
+            className={`hero-lang__btn ${lang === 'en' ? 'hero-lang__btn--active' : ''}`}
+            onClick={() => setLang('en')}
+            aria-pressed={lang === 'en'}
+          >
+            EN
+          </button>
+        </div>
+
         <div className="hero-band__inner">
           <div className="hero__avatar">
             <img
@@ -160,17 +247,14 @@ export function App() {
             />
           </div>
 
-          <p className="hero__greeting">Hola, soy</p>
+          <p className="hero__greeting">{t.greeting}</p>
           <h1 className="hero__name">{PROFILE.shortName}</h1>
           <p className="hero__roles">
-            Data &amp; Cloud Engineer <span className="hero__role-dot" aria-hidden="true">●</span> FullStack &amp; IA
+            Data &amp; Cloud Engineer <span className="hero__role-dot" aria-hidden="true">●</span>{' '}
+            {t.rolesRight}
           </p>
 
-          <p className="hero__statement">
-            Vivo en Resistencia, Chaco y estoy en 5.º año de Ingeniería en Sistemas en la UTN FRRe.
-            Me gusta armar pipelines de datos, aplicaciones web y herramientas con IA que funcionen
-            en el día a día y se entiendan sin vueltas.
-          </p>
+          <p className="hero__statement">{t.statement}</p>
 
           <div className="hero__pills">
             <a
@@ -178,18 +262,18 @@ export function App() {
               target="_blank"
               rel="noreferrer"
               className="pill-btn pill-btn--navy"
-              aria-label="Escribir correo en Gmail"
-              title="Escribir correo en Gmail"
+              aria-label={t.talkTitle}
+              title={t.talkTitle}
             >
               <Mail size={13} aria-hidden="true" />
-              Hablemos
+              {t.talk}
             </a>
             <button
               type="button"
               className="pill-btn pill-btn--icon"
               onClick={handleCopyEmail}
-              aria-label="Copiar dirección de correo"
-              title="Copiar dirección de correo"
+              aria-label={t.copyEmailTitle}
+              title={t.copyEmailTitle}
             >
               {copiedEmail ? (
                 <Check size={14} color="var(--gold)" aria-hidden="true" />
@@ -220,20 +304,21 @@ export function App() {
             <a
               href="./CV-Gonzalo-Acosta.pdf"
               download="CV-Gonzalo-Exequiel-Acosta.pdf"
-              className="pill-btn pill-btn--icon"
-              aria-label="Descargar CV en PDF"
-              title="Descargar CV (PDF)"
+              className="pill-btn"
+              aria-label={t.downloadPdfAria}
+              title={t.downloadPdfAria}
             >
-              <FileDown size={15} aria-hidden="true" />
+              <FileDown size={14} aria-hidden="true" />
+              {t.downloadPdf}
             </a>
           </div>
 
-          <nav className="hero__nav" aria-label="Secciones">
-            <a href="#sobre-mi">Sobre mí</a>
-            <a href="#proyectos">Proyectos</a>
-            <a href="#certificaciones">Certificaciones</a>
-            <a href="#stack">Stack</a>
-            <a href="#contacto">Contacto</a>
+          <nav className="hero__nav" aria-label={lang === 'es' ? 'Secciones' : 'Sections'}>
+            <a href="#sobre-mi">{t.nav.about}</a>
+            <a href="#proyectos">{t.nav.projects}</a>
+            <a href="#certificaciones">{t.nav.certsFull}</a>
+            <a href="#stack">{t.nav.stack}</a>
+            <a href="#contacto">{t.nav.contact}</a>
           </nav>
         </div>
       </header>
@@ -241,35 +326,23 @@ export function App() {
       <main className="container">
         <section id="sobre-mi" className="section about-section" aria-labelledby="sobre-mi-heading">
           <h2 id="sobre-mi-heading" className="section__title about-section__title">
-            Sobre mí
+            {t.about.title}
           </h2>
 
           <div className="about-pyramid">
             <article className="about-block">
-              <h3 className="about-block__title">Pasado</h3>
-              <p className="about-block__text">
-                Arranqué Ingeniería en Sistemas en la UTN FRRe porque me daba curiosidad entender
-                cómo funciona todo atrás de la pantalla. De a poco me fui metiendo en bases de
-                datos, servidores y código para resolver cosas reales.
-              </p>
+              <h3 className="about-block__title">{t.about.pastTitle}</h3>
+              <p className="about-block__text">{t.about.pastText}</p>
             </article>
 
             <article className="about-block">
-              <h3 className="about-block__title">Presente</h3>
-              <p className="about-block__text">
-                Hoy curso 5.º año, sigo certificándome en cloud e IA y laburo bastante con Python,
-                SQL, AWS y React. Me tomo el desarrollo igual que el gym: constancia, ir midiendo lo
-                que hago y mejorar un poco cada semana.
-              </p>
+              <h3 className="about-block__title">{t.about.presentTitle}</h3>
+              <p className="about-block__text">{t.about.presentText}</p>
             </article>
 
             <article className="about-block about-block--center">
-              <h3 className="about-block__title">Futuro</h3>
-              <p className="about-block__text">
-                Busco sumarme a un equipo donde haya problemas concretos de datos o cloud para
-                resolver, aprender de gente que ya tiene camino recorrido y seguir creciendo con
-                proyectos que realmente se usen.
-              </p>
+              <h3 className="about-block__title">{t.about.futureTitle}</h3>
+              <p className="about-block__text">{t.about.futureText}</p>
             </article>
           </div>
         </section>
@@ -277,12 +350,12 @@ export function App() {
         <section id="proyectos" className="section" aria-labelledby="proyectos-heading">
           <div className="section__head">
             <h2 id="proyectos-heading" className="section__title">
-              Proyectos
+              {t.projects.title}
             </h2>
 
-            <div className="module-tabs" role="tablist" aria-label="Módulos de proyectos">
-              {MODULES.map((mod, index) => (
-                <Fragment key={mod.id}>
+            <div className="module-tabs" role="tablist" aria-label={t.projects.modulesAria}>
+              {MODULE_IDS.map((modId, index) => (
+                <Fragment key={modId}>
                   {index > 0 && (
                     <span className="module-sep" aria-hidden="true">
                       |
@@ -291,11 +364,11 @@ export function App() {
                   <button
                     type="button"
                     role="tab"
-                    aria-selected={activeModule === mod.id}
-                    className={`module-tab ${activeModule === mod.id ? 'module-tab--active' : ''}`}
-                    onClick={() => setActiveModule(mod.id)}
+                    aria-selected={activeModule === modId}
+                    className={`module-tab ${activeModule === modId ? 'module-tab--active' : ''}`}
+                    onClick={() => setActiveModule(modId)}
                   >
-                    {mod.label}
+                    {t.projects.modules[modId]}
                   </button>
                 </Fragment>
               ))}
@@ -304,7 +377,7 @@ export function App() {
 
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeModule}
+              key={`${activeModule}-${lang}`}
               className="entry-list"
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
@@ -321,12 +394,12 @@ export function App() {
                     className={`entry ${project.firstPlace ? 'entry--award' : ''}`}
                     role="button"
                     tabIndex={0}
-                    aria-label={`Ver detalle de ${project.title}`}
-                    onClick={() => setSelectedProject(project)}
+                    aria-label={`${t.projects.viewDetail}: ${project.title}`}
+                    onClick={() => setSelectedProjectId(project.id)}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        setSelectedProject(project);
+                        setSelectedProjectId(project.id);
                       }
                     }}
                   >
@@ -334,7 +407,7 @@ export function App() {
 
                     <ProjectThumb
                       src={project.image}
-                      alt={`Vista de ${project.title}`}
+                      alt={project.title}
                       hint={project.imageHint}
                     />
 
@@ -354,10 +427,10 @@ export function App() {
                           className="text-link"
                           onClick={(e) => {
                             e.stopPropagation();
-                            setSelectedProject(project);
+                            setSelectedProjectId(project.id);
                           }}
                         >
-                          Ver detalle
+                          {t.projects.viewDetail}
                         </button>
 
                         {project.liveUrl && (
@@ -368,7 +441,7 @@ export function App() {
                             className="text-link text-link--muted"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            Demo
+                            {t.projects.demo}
                             <ArrowUpRight size={13} aria-hidden="true" />
                           </a>
                         )}
@@ -381,13 +454,13 @@ export function App() {
                             className="text-link text-link--muted"
                             onClick={(e) => e.stopPropagation()}
                           >
-                            GitHub
+                            {t.projects.github}
                             <ArrowUpRight size={13} aria-hidden="true" />
                           </a>
                         )}
                       </div>
 
-                      <div className="tags" aria-label="Tecnologías principales">
+                      <div className="tags" aria-label={t.projects.mainTechAria}>
                         {visibleStack.map((tech) => (
                           <span key={tech} className="tag">
                             <TechIcon name={tech} size={12} />
@@ -408,33 +481,35 @@ export function App() {
 
         <section id="certificaciones" className="section" aria-labelledby="certificaciones-heading">
           <h2 id="certificaciones-heading" className="section__title">
-            Certificaciones y formación
+            {t.certs.title}
           </h2>
 
           <div className="ledger">
             <div className="ledger__row">
               <div className="ledger__badge">
-                <img src="./badges/utn.svg" alt="Logo de UTN" loading="lazy" />
+                <img src="./badges/utn.svg" alt="UTN" loading="lazy" />
               </div>
               <div>
-                <div className="ledger__name">Ingeniería en Sistemas de Información</div>
-                <div className="ledger__issuer">UTN FRRe · 5.º año · 2020 — Act.</div>
+                <div className="ledger__name">{t.certs.degree}</div>
+                <div className="ledger__issuer">{t.certs.degreeMeta}</div>
               </div>
             </div>
 
             {CERTIFICATIONS.map((cert) => {
+              const displayName =
+                lang === 'en' ? CERT_NAME_EN[cert.name] ?? cert.name : cert.name;
               const content = (
                 <>
                   <div className={`ledger__badge ${cert.badgeImage ? '' : 'ledger__badge--icon'}`}>
                     {cert.badgeImage ? (
-                      <img src={cert.badgeImage} alt={`Badge de ${cert.name}`} loading="lazy" />
+                      <img src={cert.badgeImage} alt={displayName} loading="lazy" />
                     ) : (
                       <Award size={20} strokeWidth={1.7} aria-hidden="true" />
                     )}
                   </div>
                   <div>
                     <div className="ledger__name">
-                      {cert.name}
+                      {displayName}
                       {cert.credentialUrl && (
                         <ArrowUpRight size={13} className="ledger__arrow" aria-hidden="true" />
                       )}
@@ -467,13 +542,15 @@ export function App() {
 
         <section id="stack" className="section" aria-labelledby="stack-heading">
           <h2 id="stack-heading" className="section__title">
-            Stack
+            {t.stack.title}
           </h2>
 
           <div className="stack-grid">
             {STACK_GROUPS.map((group) => (
               <div key={group.title}>
-                <h3 className="stack-col__title">{group.title}</h3>
+                <h3 className="stack-col__title">
+                  {lang === 'en' ? STACK_GROUP_EN[group.title] ?? group.title : group.title}
+                </h3>
                 <ul className="stack-chips">
                   {group.items.map((item) => (
                     <li key={item} className="stack-chip">
@@ -488,9 +565,14 @@ export function App() {
         </section>
 
         <footer id="contacto" className="footer">
+          <p className="footer__availability">
+            <span className="footer__dot" aria-hidden="true" />
+            {t.contact.availability}
+          </p>
+
           <div className="footer__contact">
             <span className="footer__note">
-              {PROFILE.phone} · Resistencia, Chaco
+              {PROFILE.phone} · {t.contact.location}
             </span>
 
             <div className="entry__links" style={{ marginTop: 0 }}>
@@ -501,6 +583,14 @@ export function App() {
                 className="text-link"
               >
                 {PROFILE.email}
+              </a>
+              <a
+                href="./CV-Gonzalo-Acosta.pdf"
+                download="CV-Gonzalo-Exequiel-Acosta.pdf"
+                className="text-link text-link--muted"
+              >
+                <FileDown size={13} aria-hidden="true" />
+                {t.contact.pdfLabel}
               </a>
               <a
                 href={PROFILE.linkedin}
@@ -525,7 +615,11 @@ export function App() {
         </footer>
       </main>
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectModal
+        project={selectedProject}
+        lang={lang}
+        onClose={() => setSelectedProjectId(null)}
+      />
 
       <AnimatePresence>
         {copiedEmail && (
@@ -539,7 +633,7 @@ export function App() {
             transition={{ duration: 0.18 }}
           >
             <Check size={14} aria-hidden="true" />
-            Correo copiado
+            {t.emailCopied}
           </motion.div>
         )}
       </AnimatePresence>
