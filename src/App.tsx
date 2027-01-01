@@ -252,7 +252,7 @@ export function App() {
               aria-label={t.talkTitle}
               title={t.talkTitle}
             >
-              <Mail size={22} strokeWidth={1.75} aria-hidden="true" />
+              <Mail size={26} strokeWidth={1.75} aria-hidden="true" />
             </a>
             <a
               href={PROFILE.linkedin}
@@ -262,7 +262,7 @@ export function App() {
               aria-label="LinkedIn"
               title="LinkedIn"
             >
-              <Linkedin size={22} strokeWidth={1.75} aria-hidden="true" />
+              <Linkedin size={26} strokeWidth={1.75} aria-hidden="true" />
             </a>
             <a
               href={PROFILE.github}
@@ -272,7 +272,7 @@ export function App() {
               aria-label="GitHub"
               title="GitHub"
             >
-              <Github size={22} strokeWidth={1.75} aria-hidden="true" />
+              <Github size={26} strokeWidth={1.75} aria-hidden="true" />
             </a>
             <span className="side-rail__line" aria-hidden="true" />
           </motion.aside>
