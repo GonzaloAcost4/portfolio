@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Award,
   Check,
+  ChevronsUp,
   Copy,
   FileDown,
   Github,
@@ -202,14 +203,30 @@ export function App() {
                 {t.nav.contact}
               </a>
             </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {showStickyNav && (
+          <motion.aside
+            className="side-rail"
+            aria-label={lang === 'es' ? 'Accesos rápidos' : 'Quick links'}
+            initial={{ opacity: 0, x: 12 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 12 }}
+            transition={{ type: 'spring', bounce: 0, duration: 0.28 }}
+          >
             <div
-              className="lang-toggle lang-toggle--nav"
+              className="side-rail__lang"
               role="group"
               aria-label={lang === 'es' ? 'Idioma' : 'Language'}
             >
               <button
                 type="button"
-                className={`lang-toggle__btn ${lang === 'es' ? 'lang-toggle__btn--active' : ''}`}
+                className={`side-rail__lang-btn ${
+                  lang === 'es' ? 'side-rail__lang-btn--active' : ''
+                }`}
                 onClick={() => setLang('es')}
                 aria-pressed={lang === 'es'}
               >
@@ -217,14 +234,48 @@ export function App() {
               </button>
               <button
                 type="button"
-                className={`lang-toggle__btn ${lang === 'en' ? 'lang-toggle__btn--active' : ''}`}
+                className={`side-rail__lang-btn ${
+                  lang === 'en' ? 'side-rail__lang-btn--active' : ''
+                }`}
                 onClick={() => setLang('en')}
                 aria-pressed={lang === 'en'}
               >
                 EN
               </button>
             </div>
-          </motion.nav>
+
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="side-rail__icon"
+              aria-label={t.talkTitle}
+              title={t.talkTitle}
+            >
+              <Mail size={16} aria-hidden="true" />
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="side-rail__icon"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <Linkedin size={16} aria-hidden="true" />
+            </a>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="side-rail__icon"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <Github size={16} aria-hidden="true" />
+            </a>
+            <span className="side-rail__line" aria-hidden="true" />
+          </motion.aside>
         )}
       </AnimatePresence>
 
@@ -576,54 +627,65 @@ export function App() {
           </div>
         </section>
 
-        <footer id="contacto" className="footer">
-          <p className="footer__availability">
-            <span className="footer__dot" aria-hidden="true" />
-            {t.contact.availability}
-          </p>
+        <footer id="contacto" className="footer contact-section">
+          <h2 className="section__title contact-section__title">{t.contact.title}</h2>
 
-          <div className="footer__contact">
-            <span className="footer__note">
-              {PROFILE.phone} · {t.contact.location}
-            </span>
-
-            <div className="entry__links" style={{ marginTop: 0 }}>
-              <a
-                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`}
-                target="_blank"
-                rel="noreferrer"
-                className="text-link"
-              >
-                {PROFILE.email}
-              </a>
-              <a
-                href="./CV-Gonzalo-Acosta.pdf"
-                download="CV-Gonzalo-Exequiel-Acosta.pdf"
-                className="text-link text-link--muted"
-              >
-                <FileDown size={13} aria-hidden="true" />
-                {t.contact.pdfLabel}
-              </a>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="text-link text-link--muted"
-              >
-                LinkedIn
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noreferrer"
-                className="text-link text-link--muted"
-              >
-                GitHub
-                <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
-            </div>
+          <div className="about-pyramid">
+            {t.contact.pillars.map((pillar) => (
+              <article key={pillar.title} className="about-block">
+                <h3 className="about-block__title">{pillar.title}</h3>
+                <p className="about-block__text">{pillar.text}</p>
+              </article>
+            ))}
           </div>
+
+          <div className="contact-links">
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="contact-link"
+            >
+              {t.contact.emailLabel}
+            </a>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              className="contact-link"
+            >
+              GitHub
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="contact-link"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="./CV-Gonzalo-Acosta.pdf"
+              download="CV-Gonzalo-Exequiel-Acosta.pdf"
+              className="contact-link"
+            >
+              {t.contact.pdfLabel}
+            </a>
+          </div>
+
+          <button
+            type="button"
+            className="contact-top-btn"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label={t.contact.backToTop}
+            title={t.contact.backToTop}
+          >
+            <ChevronsUp size={20} strokeWidth={1.6} aria-hidden="true" />
+          </button>
+
+          <p className="footer__meta">
+            {PROFILE.email} · {PROFILE.phone} · {t.contact.location}
+          </p>
         </footer>
       </main>
 

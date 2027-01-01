@@ -76,10 +76,25 @@ export const UI_COPY = {
       title: 'Stack',
     },
     contact: {
-      availability:
-        'Abierto a posiciones junior / trainee en Data, Cloud o FullStack · Resistencia / Remoto',
+      title: '¿Querés...',
+      pillars: [
+        {
+          title: '¿ofrecer un puesto?',
+          text: 'Estoy abierto a roles junior o trainee en Data, Cloud o FullStack, presencial en Resistencia o remoto. Si buscás sumar a alguien con base sólida y ganas de resolver, escribime.',
+        },
+        {
+          title: '¿conectar?',
+          text: 'Siempre suma conocer gente del rubro, intercambiar ideas sobre datos, cloud o código y aprender de quienes vienen recorriendo este camino hace más tiempo.',
+        },
+        {
+          title: '¿armar algo juntos?',
+          text: 'Me interesan los proyectos concretos: pipelines, aplicaciones web o herramientas con IA que sirvan de verdad. Si tenés un problema o una idea, charlamos.',
+        },
+      ],
+      emailLabel: 'Email',
+      pdfLabel: 'PDF',
       location: 'Resistencia, Chaco',
-      pdfLabel: 'Descargar PDF',
+      backToTop: 'Volver arriba',
     },
     modal: {
       closeAria: 'Cerrar detalle del proyecto',
@@ -150,10 +165,25 @@ export const UI_COPY = {
       title: 'Stack',
     },
     contact: {
-      availability:
-        'Open to junior / trainee roles in Data, Cloud, or FullStack · Resistencia / Remote',
+      title: 'Want to...',
+      pillars: [
+        {
+          title: 'offer a role?',
+          text: "I'm open to junior or trainee roles in Data, Cloud, or FullStack — onsite in Resistencia or remote. If your team values solid fundamentals and ownership, reach out.",
+        },
+        {
+          title: 'connect?',
+          text: "Always glad to meet people in tech, trade notes on data, cloud, or software, and learn from folks who've been down the road longer.",
+        },
+        {
+          title: 'build something?',
+          text: "I enjoy practical work: pipelines, web apps, and useful AI tools. If you have a real problem or an idea worth building, let's talk.",
+        },
+      ],
+      emailLabel: 'Email',
+      pdfLabel: 'PDF',
       location: 'Resistencia, Chaco, Argentina',
-      pdfLabel: 'Download PDF',
+      backToTop: 'Back to top',
     },
     modal: {
       closeAria: 'Close project details',
